@@ -210,9 +210,11 @@ Fixed windows break those cuts; human annotation is too slow to scale ([Macrodat
   </div>
 </details>
 
-On WGO-Bench, Tempora-1 sits on the accuracy–cost Pareto frontier for both segment F1 and end-to-end F1, beats every tested API model except Gemini 4 Carbon (which scores slightly higher at 17× the cost - see [Results](#results)). This makes it fit well as an automated labeller or pre-annotation stage for the robotics data annotation workflow. The model was trained to anchor cuts to physical state transitions (object lifted, object released, drawer closed), its boundaries stay locked to the video clock across long episodes. Just as useful in practice is that the annotation policy stays in the prompt: if one project needs separate pick and place primitives and another needs coarser task rules, switching the instruction changes the segmentation without retraining.
+On WGO-Bench, Tempora-1 sits on the accuracy–cost Pareto frontier for both segment F1 and end-to-end F1, beats every tested API model except Gemini 4 Carbon (which scores slightly higher at 17× the cost - see [Results](#results)). This makes it fit well as an automated labeller or pre-annotation stage for the robotics data annotation workflow. 
 
-Throughput and cost make batch annotation practical on modest hardware. Served with vLLM on a single H200 GPU, batched inference processes video at roughly `47×` real time with thinking on and `115×` real time with thinking off, working out to about $0.10 per video hour at base list prices. This is orders of magnitude faster and cheaper than human annotation. This is whether you use the outputs directly or hand them to human reviewers / agentic systems as high-precision draft cuts, a labelling pass that would cost thousands of dollars on frontier APIs becomes an more manageable batch job. 
+The model was trained to anchor cuts to physical state transitions (object lifted, object released, drawer closed), its boundaries stay locked to the video clock across long episodes. Just as useful in practice is that the annotation policy stays in the prompt: if one project needs separate pick and place primitives and another needs coarser task rules, switching the instruction changes the segmentation without retraining.
+
+Served with vLLM on a single H200, batched inference runs well above real time at about $0.10 per video hour at base list prices — far faster and cheaper than human annotation, which takes more than ten minutes of careful work per minute of video ([Macrodata Labs, 2026](https://macrodata.co/blog/annotating-robot-video-subtasks)). Whether you use the cuts directly or hand them to reviewers or agentic systems as draft segments, a labelling pass that would cost thousands of dollars on frontier APIs becomes a manageable batch job. 
 
 Here are few examples of annotation on robotics demonstration clips:
 
@@ -407,7 +409,11 @@ Because Gemini models reason by default and our release setting also enables thi
   ]}
 />
 
-HomER (long first-person household footage with dense short actions) is the hardest subset for every model, and it is where `Tempora-1` holds its clearest boundary advantage: 0.403 segment F1, level with Gemini 4 Carbon on contact sheets (0.393) and well ahead of Neon (0.278), Glimpse (0.281), Gemini 3.8 Flash (0.261) and Pegasus (0.123). On Galaxea, a dual-arm robot held out of our training, only Carbon is ahead (0.785 against our 0.714 segment F1; 0.595 against 0.536 end-to-end), and every other model trails us by 0.11 or more on segment F1. DROID is where we trail most: Carbon and Neon both pass 0.81 segment F1 against our 0.700, and both reach about 0.54 end-to-end against our 0.428, partly because DROID's 320×180 frames make fine object identification harder at our base model's scale. Pegasus does best on DROID too (0.634 segment F1), its only strong source.
+HomER (long first-person household footage with dense short actions) is the hardest subset for every model, and it is where `Tempora-1` holds its clearest boundary advantage: 0.403 segment F1, level with Gemini 4 Carbon on contact sheets (0.393) and well ahead of Neon (0.278), Glimpse (0.281), Gemini 3.8 Flash (0.261) and Pegasus (0.123).
+
+On Galaxea, a dual-arm robot held out of our training, only Carbon is ahead (0.785 against our 0.714 segment F1; 0.595 against 0.536 end-to-end), and every other model trails us by 0.11 or more on segment F1.
+
+DROID is where we trail most: Carbon and Neon both pass 0.81 segment F1 against our 0.700, and both reach about 0.54 end-to-end against our 0.428, partly because DROID's 320×180 frames make fine object identification harder at our base model's scale. Pegasus does best on DROID too (0.634 segment F1), its only strong source.
 
 <ChunkPlayer
   title="Compare the segmentations"
