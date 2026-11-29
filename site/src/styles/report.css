@@ -3,7 +3,7 @@
    Everything is scoped under .report so other posts are unaffected. */
 
 .report {
-  --measure: 680px;
+  --measure: 760px;
   --wide: 920px;
   --ink-2: #3d302a;
   counter-reset: fig;
