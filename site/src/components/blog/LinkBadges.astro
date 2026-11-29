@@ -10,12 +10,14 @@ interface Link {
 }
 interface Props {
   links: Link[];
+  /** Extra class on the list (e.g. report-wide for research-report posts). */
+  class?: string;
 }
-const { links } = Astro.props as Props;
+const { links, class: className } = Astro.props as Props;
 const source = { github: "GitHub", huggingface: "Hugging Face", arxiv: "arXiv" } as const;
 ---
 
-<ul class="lb" role="list">
+<ul class:list={["lb", className]} role="list">
   {
     links.map((l) => (
       <li>
@@ -40,6 +42,7 @@ const source = { github: "GitHub", huggingface: "Hugging Face", arxiv: "arXiv" }
     list-style: none;
     display: flex !important;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 8px !important;
     padding: 0 !important;
     margin: 20px 0 8px;

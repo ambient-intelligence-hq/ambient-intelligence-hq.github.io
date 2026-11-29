@@ -1,0 +1,3076 @@
+{
+ "windows": {
+  "clips": [
+   {
+    "id": "galaxea_011",
+    "title": "Dual-arm robot sorting items into two baskets",
+    "src": "assets/blog/video-chunker/galaxea_011.mp4",
+    "duration": 29.17,
+    "task": "place the food in the right basket with the right gripper, and place the non food items in the left basket with the left gripper.",
+    "views": [
+     {
+      "name": "",
+      "tracks": [
+       {
+        "name": "Fixed 10 s windows",
+        "kind": "window",
+        "segs": [
+         {
+          "s": 0,
+          "e": 10,
+          "l": "window 1"
+         },
+         {
+          "s": 10,
+          "e": 20,
+          "l": "window 2"
+         },
+         {
+          "s": 20,
+          "e": 29.17,
+          "l": "window 3"
+         }
+        ]
+       },
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 2.8,
+          "l": "Pick up the bread with the right arm"
+         },
+         {
+          "s": 2.8,
+          "e": 5.3,
+          "l": "Place the bread in the light brown basket with the right arm"
+         },
+         {
+          "s": 5.3,
+          "e": 7.1,
+          "l": "Pick up the tomato sauce with the right arm"
+         },
+         {
+          "s": 7.1,
+          "e": 9.2,
+          "l": "Place the tomato sauce in the light brown basket with the right arm"
+         },
+         {
+          "s": 9.2,
+          "e": 11.4,
+          "l": "Pick up the blue cup with the left arm"
+         },
+         {
+          "s": 11.4,
+          "e": 13.1,
+          "l": "Place the blue cup in the dark brown basket with the left arm"
+         },
+         {
+          "s": 13.1,
+          "e": 15.7,
+          "l": "Pick up the black napkin with the left arm"
+         },
+         {
+          "s": 15.7,
+          "e": 17.6,
+          "l": "Place the black napkin in the dark brown basket with the left arm"
+         },
+         {
+          "s": 17.6,
+          "e": 20.3,
+          "l": "Pick up the white fork with the left arm"
+         },
+         {
+          "s": 20.3,
+          "e": 22.2,
+          "l": "Place the white fork in the dark brown basket with the left arm"
+         },
+         {
+          "s": 22.2,
+          "e": 24.5,
+          "l": "Pick up the yellow spoon with the left arm"
+         },
+         {
+          "s": 24.5,
+          "e": 26.1,
+          "l": "Place the yellow spoon in the dark brown basket with the left arm"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "instructions": {
+  "clips": [
+   {
+    "id": "homer_59",
+    "title": "First-person video: books onto a shelf",
+    "src": "assets/blog/video-chunker/homer_59.mp4",
+    "duration": 60.67,
+    "views": [
+     {
+      "name": "Pick / place, with the task",
+      "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: Record yourself picking a single item from a home shelf, bookcase, or closet. Show the full reach-and-grab motion with your hands visible.",
+      "reasoning": "The user wants me to break down the video into segments based on the actions of picking up and placing books. Let me carefully analyze the video.\n\nLooking at the video, the person is taking books out of a box and placing them on a shelf. Let me identify each action:\n\n1. 0.0 - 1.2: Pick up a stack of books from the box (both hands)\n2. 1.2 - 4.6: Place the books on the shelf (both hands)\n3. 4.6 - 6.7: Pick up another stack of books from the box (both hands)\n4. 6.7 - 11.2: Place the books on the shelf (both hands)\n5. 11.2 - 13.3: Pick up a stack of books from the box (both hands)\n6. 13.3 - 17.6: Place the books on the shelf (both hands)\n7. 17.6 - 20.1: Pick up a stack of books from the box (both hands)\n8. 20.1 - 25.2: Place the books on the shelf (both hands)\n9. 25.2 - 27.5: Pick up a stack of books from the box (both hands)\n10. 27.5 - 32.2: Place the books on the shelf (both hands)\n11. 32.2 - 34.4: Pick up a stack of books from the box (both hands)\n12. 34.4 - 37.7: Place the books on the shelf (both hands)\n13. 37.7 - 40.2: Pick up a stack of books from the box (both hands)\n14. 40.2 - 43.7: Place the books on the shelf (both hands)\n15. 43.7 - 45.6: Pick up a stack of books from the box (both hands)\n16. 45.6 - 48.1: Place the books on the shelf (both hands)\n17. 48.1 - 50.0: Pick up a stack of books from the box (both hands)\n18. 50.0 - 53.4: Place the books on the shelf (both hands)\n19. 53.4 - 55.2: Pick up a stack of books from the box (both hands)\n20. 55.2 - 58.0: Place the books on the shelf (both hands)\n21. 58.0 - 60.7: Push the box (both hands)\n\nLet me double-check the timestamps against the frames.\n\nFrame 0.0: Hands on the box, grabbing books.\nFrame 1.0: Books lifted up.\nFrame 2.0: Books being placed on the shelf.\nFrame 3.0: Books on the shelf.\nFrame 4.5: Hands adjusting the books on the shelf.\nFrame 5.5: Hands back at the box, grabbing more books.\nFrame 6.6: Books lifted from the box.\nFrame 7.7: Books being carried to the shelf.\nFrame 9.0: Books placed on the shelf.\nFrame 10.2: Adjusting the books on the shelf.\nFrame 11.2: Hands back at the box.\nFrame 12.5: Grabbing books from the box.\nFrame 13.5: Books lifted.\nFrame 14.5: Books being carried.\nFrame 16.0: Books placed on the shelf.\nFrame 17.5: Adjusting the books.\nFrame 18.5: Hands at the box.\nFrame 19.6: Grabbing books.\nFrame 20.6: Books lifted.\nFrame 21.7: Books being carried.\nFrame 22.8: Books placed on",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 1.2,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 1.2,
+          "e": 4.6,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 4.6,
+          "e": 6.7,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 6.7,
+          "e": 11.2,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 11.2,
+          "e": 13.3,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 13.3,
+          "e": 17.6,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 17.6,
+          "e": 20.1,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 20.1,
+          "e": 25.2,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 25.2,
+          "e": 27.5,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 27.5,
+          "e": 32.2,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 32.2,
+          "e": 34.4,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 34.4,
+          "e": 37.7,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 37.7,
+          "e": 40.2,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 40.2,
+          "e": 43.7,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 43.7,
+          "e": 45.6,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 45.6,
+          "e": 48.1,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 48.1,
+          "e": 50.0,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 50.0,
+          "e": 53.4,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 53.4,
+          "e": 55.2,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 55.2,
+          "e": 58.0,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 58.0,
+          "e": 60.7,
+          "l": "Push the box"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Pick / place",
+      "prompt": "Instruction: Separate segments for picking up and for placing each object.",
+      "reasoning": "The user wants me to break down the video into segments based on the actions of picking up and placing the exercise books.\n\nLet me analyze the video:\n1. 0.0 - 1.2: Pick up a stack of exercise books from the box.\n2. 1.2 - 4.6: Place the exercise books on the shelf.\n3. 4.6 - 7.1: Pick up another stack of exercise books.\n4. 7.1 - 11.2: Place the exercise books on the shelf.\n5. 11.2 - 13.5: Pick up a stack of exercise books.\n6. 13.5 - 17.6: Place the exercise books on the shelf.\n7. 17.6 - 20.2: Pick up a stack of exercise books.\n8. 20.2 - 25.2: Place the exercise books on the shelf.\n9. 25.2 - 27.6: Pick up a stack of exercise books.\n10. 27.6 - 32.2: Place the exercise books on the shelf.\n11. 32.2 - 34.5: Pick up a stack of exercise books.\n12. 34.5 - 37.7: Place the exercise books on the shelf.\n13. 37.7 - 40.3: Pick up a stack of exercise books.\n14. 40.3 - 43.7: Place the exercise books on the shelf.\n15. 43.7 - 45.7: Pick up a stack of exercise books.\n16. 45.7 - 48.1: Place the exercise books on the shelf.\n17. 48.1 - 49.7: Pick up a stack of exercise books.\n18. 49.7 - 53.4: Place the exercise books on the shelf.\n19. 53.4 - 55.3: Pick up a stack of exercise books.\n20. 55.3 - 58.0: Place the exercise books on the shelf.\n21. 58.0 - 60.7: Close the box.\n\nLet me double-check the timestamps against the frames.\n\nFrame 0.0: Hands on the box, about to pick up books.\nFrame 1.2: Holding a stack of books, lifting them.\nFrame 2.2: Raising the books toward the shelf.\nFrame 3.3: Placing the books on the shelf.\nFrame 4.6: Books placed, hands coming down.\nFrame 5.6: Hands back at the box, picking up more books.\nFrame 6.6: Holding a stack of books.\nFrame 7.7: Lifting the books.\nFrame 9.0: Raising the books toward the shelf.\nFrame 10.1: Placing the books on the shelf.\nFrame 11.2: Hands coming down.\nFrame 12.2: Hands at the box, picking up books.\nFrame 13.3: Holding a stack of books.\nFrame 14.4: Lifting the books.\nFrame 15.5: Raising the books toward the shelf.\nFrame 16.6: Placing the books on the shelf.\nFrame 17.6: Hands coming down.\nFrame 18.7: Hands at the box, picking up books.\nFrame 19.8: Holding a stack of books.\nFrame 20.9: Lifting the books.\nFrame 22.0: Raising the books toward the shelf.\nFrame 23.1: Placing the books on the shelf.\nFrame 24.2: Adjusting the books on the shelf.\nFrame 25.2: Hands coming down.\nFrame 26.3: Hands at the box, picking up books.\nFrame 27.4: Holding ",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 1.2,
+          "l": "Pick up a stack of exercise books"
+         },
+         {
+          "s": 1.2,
+          "e": 4.6,
+          "l": "Place the exercise books on the shelf"
+         },
+         {
+          "s": 4.6,
+          "e": 7.1,
+          "l": "Pick up a stack of exercise books"
+         },
+         {
+          "s": 7.1,
+          "e": 11.2,
+          "l": "Place the exercise books on the shelf"
+         },
+         {
+          "s": 11.2,
+          "e": 13.5,
+          "l": "Pick up a stack of exercise books"
+         },
+         {
+          "s": 13.5,
+          "e": 17.6,
+          "l": "Place the exercise books on the shelf"
+         },
+         {
+          "s": 17.6,
+          "e": 20.2,
+          "l": "Pick up a stack of exercise books"
+         },
+         {
+          "s": 20.2,
+          "e": 25.2,
+          "l": "Place the exercise books on the shelf"
+         },
+         {
+          "s": 25.2,
+          "e": 27.6,
+          "l": "Pick up a stack of exercise books"
+         },
+         {
+          "s": 27.6,
+          "e": 32.2,
+          "l": "Place the exercise books on the shelf"
+         },
+         {
+          "s": 32.2,
+          "e": 34.5,
+          "l": "Pick up a stack of exercise books"
+         },
+         {
+          "s": 34.5,
+          "e": 37.7,
+          "l": "Place the exercise books on the shelf"
+         },
+         {
+          "s": 37.7,
+          "e": 40.3,
+          "l": "Pick up a stack of exercise books"
+         },
+         {
+          "s": 40.3,
+          "e": 43.7,
+          "l": "Place the exercise books on the shelf"
+         },
+         {
+          "s": 43.7,
+          "e": 45.7,
+          "l": "Pick up a stack of exercise books"
+         },
+         {
+          "s": 45.7,
+          "e": 48.1,
+          "l": "Place the exercise books on the shelf"
+         },
+         {
+          "s": 48.1,
+          "e": 49.7,
+          "l": "Pick up a stack of exercise books"
+         },
+         {
+          "s": 49.7,
+          "e": 53.4,
+          "l": "Place the exercise books on the shelf"
+         },
+         {
+          "s": 53.4,
+          "e": 55.3,
+          "l": "Pick up a stack of exercise books"
+         },
+         {
+          "s": 55.3,
+          "e": 58.0,
+          "l": "Place the exercise books on the shelf"
+         },
+         {
+          "s": 58.0,
+          "e": 60.7,
+          "l": "Close the box"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "WGO rules, with the task",
+      "prompt": "Instruction:\n- Segment only completed robot manipulation events, not every visible movement.\n- Good boundaries happen when a held object changes, an object is placed or released, a tool starts/stops changing a surface, a container/door/lid opens or closes, or contents move between containers.\n- Do not split approach, grasp adjustment, small repositioning, and retreat unless the world state changes.\n- Do not merge separate pick/place/open/close/pour/wipe events when they complete different states.\n- Most segments should be 2-10 seconds. Shorter segments are okay only for fast pick, place, open, close, or release events.\n- Use the visible timestamps for start_sec and end_sec.\nTask: Record yourself picking a single item from a home shelf, bookcase, or closet. Show the full reach-and-grab motion with your hands visible.",
+      "reasoning": "The user wants me to segment the video into distinct action chunks. Let me carefully watch the video and identify each completed action.\n\nThe video shows a person placing books into a shelf. Let me trace through:\n\n0.0 - 1.2: Pick up a stack of books from the box on the table.\n1.2 - 4.6: Place the books onto the shelf.\n4.6 - 6.6: Pick up another stack of books from the box.\n6.6 - 11.2: Place the books onto the shelf.\n11.2 - 13.3: Pick up a stack of books from the box.\n13.3 - 17.6: Place the books onto the shelf.\n17.6 - 19.7: Pick up a stack of books from the box.\n19.7 - 25.2: Place the books onto the shelf.\n25.2 - 27.4: Pick up a stack of books from the box.\n27.4 - 32.2: Place the books onto the shelf.\n32.2 - 34.3: Pick up a stack of books from the box.\n34.3 - 37.7: Place the books onto the shelf.\n37.7 - 40.0: Pick up a stack of books from the box.\n40.0 - 43.7: Place the books onto the shelf.\n43.7 - 45.5: Pick up a stack of books from the box.\n45.5 - 48.1: Place the books onto the shelf.\n48.1 - 49.6: Pick up a stack of books from the box.\n49.6 - 53.4: Place the books onto the shelf.\n53.4 - 55.2: Pick up a stack of books from the box.\n55.2 - 58.0: Place the books onto the shelf.\n58.0 - 60.7: Push the box to the right.\n\nLet me double-check the timestamps against the frames.\n\nFrame 0.0: Hands on the box, grabbing books.\nFrame 1.0: Books lifted.\nFrame 2.0: Books raised toward the shelf.\nFrame 3.0: Books placed on the shelf.\nFrame 4.6: Hands back at the box, grabbing more books.\nFrame 6.6: Books lifted from the box.\nFrame 8.0: Books raised.\nFrame 9.0: Books placed on the shelf.\nFrame 10.0: Adjusting books on the shelf.\nFrame 11.2: Hands back at the box.\nFrame 12.2: Grabbing books.\nFrame 13.3: Books lifted.\nFrame 14.3: Books raised.\nFrame 15.3: Books placed on the shelf.\nFrame 16.3: Adjusting.\nFrame 17.6: Hands back at the box.\nFrame 18.6: Grabbing books.\nFrame 19.7: Books lifted.\nFrame 20.7: Books raised.\nFrame 21.7: Books placed on the shelf.\nFrame 22.7: Adjusting.\nFrame 25.2: Hands back at the box.\nFrame 26.2: Grabbing books.\nFrame 27.4: Books lifted.\nFrame 28.4: Books raised.\nFrame 29.4: Books placed on the shelf.\nFrame 30.4: Adjusting.\nFrame 32.2: Hands back at the box.\nFrame 33.2: Grabbing books.\nFrame 34.3: Books lifted.\nFrame 35.3: Books raised.\nFrame 36.3: Books placed on the shelf.\nFrame 37.7: Hands back at the box.\nFrame 38.7: Grabbing books.\nFrame 40.0:",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 1.2,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 1.2,
+          "e": 4.6,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 4.6,
+          "e": 6.6,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 6.6,
+          "e": 11.2,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 11.2,
+          "e": 13.3,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 13.3,
+          "e": 17.6,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 17.6,
+          "e": 19.7,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 19.7,
+          "e": 25.2,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 25.2,
+          "e": 27.4,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 27.4,
+          "e": 32.2,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 32.2,
+          "e": 34.3,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 34.3,
+          "e": 37.7,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 37.7,
+          "e": 40.0,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 40.0,
+          "e": 43.7,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 43.7,
+          "e": 45.5,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 45.5,
+          "e": 48.1,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 48.1,
+          "e": 49.6,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 49.6,
+          "e": 53.4,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 53.4,
+          "e": 55.2,
+          "l": "Pick up a stack of books"
+         },
+         {
+          "s": 55.2,
+          "e": 58.0,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 58.0,
+          "e": 60.7,
+          "l": "Push the box to the right"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "WGO rules",
+      "prompt": "Instruction:\n- Segment only completed robot manipulation events, not every visible movement.\n- Good boundaries happen when a held object changes, an object is placed or released, a tool starts/stops changing a surface, a container/door/lid opens or closes, or contents move between containers.\n- Do not split approach, grasp adjustment, small repositioning, and retreat unless the world state changes.\n- Do not merge separate pick/place/open/close/pour/wipe events when they complete different states.\n- Most segments should be 2-10 seconds. Shorter segments are okay only for fast pick, place, open, close, or release events.\n- Use the visible timestamps for start_sec and end_sec.",
+      "reasoning": "The user wants me to segment the video into distinct action chunks. I need to watch the video carefully and identify each completed action.\n\nLet me go through the video:\n\n0.0 - 1.1: Pick up a stack of books from the box.\n1.1 - 4.5: Place the books on the shelf.\n4.5 - 6.6: Pick up another stack of books from the box.\n6.6 - 11.0: Place the books on the shelf.\n11.0 - 13.2: Pick up a stack of books from the box.\n13.2 - 17.5: Place the books on the shelf.\n17.5 - 19.7: Pick up a stack of books from the box.\n19.7 - 25.0: Place the books on the shelf.\n25.0 - 27.3: Pick up a stack of books from the box.\n27.3 - 32.2: Place the books on the shelf.\n32.2 - 34.3: Pick up a stack of books from the box.\n34.3 - 37.7: Place the books on the shelf.\n37.7 - 40.0: Pick up a stack of books from the box.\n40.0 - 43.6: Place the books on the shelf.\n43.6 - 45.5: Pick up a stack of books from the box.\n45.5 - 48.1: Place the books on the shelf.\n48.1 - 49.6: Pick up a stack of books from the box.\n49.6 - 53.3: Place the books on the shelf.\n53.3 - 54.7: Pick up a stack of books from the box.\n54.7 - 57.9: Place the books on the shelf.\n57.9 - 60.7: Push the box.\n\nLet me refine the timestamps by looking at the frames more carefully.\n\nFrame 0.0: hands on the box with books.\nFrame 1.1: holding a stack of books, lifting.\nFrame 2.2: placing books on shelf.\nFrame 3.3: books on shelf.\nFrame 4.5: hands back at box.\nFrame 5.6: picking up books from box.\nFrame 6.6: holding stack of books.\nFrame 7.7: lifting books toward shelf.\nFrame 8.8: placing books on shelf.\nFrame 10.0: books on shelf.\nFrame 11.1: hands at box.\nFrame 12.2: picking up books.\nFrame 13.3: holding stack.\nFrame 14.4: lifting.\nFrame 15.5: placing on shelf.\nFrame 16.6: books on shelf.\nFrame 17.7: hands at box.\nFrame 18.8: picking up books.\nFrame 19.9: holding stack.\nFrame 21.0: lifting.\nFrame 22.1: placing on shelf.\nFrame 23.2: books on shelf.\nFrame 24.3: adjusting books.\nFrame 25.4: hands at box.\nFrame 26.5: picking up books.\nFrame 27.6: holding stack.\nFrame 28.7: lifting.\nFrame 29.8: placing on shelf.\nFrame 30.9: books on shelf.\nFrame 32.0: adjusting.\nFrame 33.1: hands at box.\nFrame 34.2: picking up books.\nFrame 35.3: lifting.\nFrame 36.4: placing on shelf.\nFrame 37.5: books on shelf.\nFrame 38.6: hands at box.\nFrame 39.7: picking up books.\nFrame 40.8: lifting.\nFrame 41.9: placing on shelf.\nFrame 43.0: books on shelf.\nFrame 44.1: hands at",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 1.1,
+          "l": "Pick up a stack of books from the box"
+         },
+         {
+          "s": 1.1,
+          "e": 4.5,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 4.5,
+          "e": 6.6,
+          "l": "Pick up a stack of books from the box"
+         },
+         {
+          "s": 6.6,
+          "e": 11.0,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 11.0,
+          "e": 13.2,
+          "l": "Pick up a stack of books from the box"
+         },
+         {
+          "s": 13.2,
+          "e": 17.5,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 17.5,
+          "e": 19.7,
+          "l": "Pick up a stack of books from the box"
+         },
+         {
+          "s": 19.7,
+          "e": 25.0,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 25.0,
+          "e": 27.3,
+          "l": "Pick up a stack of books from the box"
+         },
+         {
+          "s": 27.3,
+          "e": 32.2,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 32.2,
+          "e": 34.3,
+          "l": "Pick up a stack of books from the box"
+         },
+         {
+          "s": 34.3,
+          "e": 37.7,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 37.7,
+          "e": 40.0,
+          "l": "Pick up a stack of books from the box"
+         },
+         {
+          "s": 40.0,
+          "e": 43.6,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 43.6,
+          "e": 45.5,
+          "l": "Pick up a stack of books from the box"
+         },
+         {
+          "s": 45.5,
+          "e": 48.1,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 48.1,
+          "e": 49.6,
+          "l": "Pick up a stack of books from the box"
+         },
+         {
+          "s": 49.6,
+          "e": 53.3,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 53.3,
+          "e": 54.7,
+          "l": "Pick up a stack of books from the box"
+         },
+         {
+          "s": 54.7,
+          "e": 57.9,
+          "l": "Place the books on the shelf"
+         },
+         {
+          "s": 57.9,
+          "e": 60.7,
+          "l": "Push the box"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "explorer": {
+  "clips": [
+   {
+    "id": "robointer_droid_000037",
+    "title": "Single-arm robot",
+    "src": "assets/blog/video-chunker/robointer_droid_000037.mp4",
+    "duration": 28.5,
+    "views": [
+     {
+      "name": "",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 13.2,
+          "l": "Pick up the small white drawer from the cabinet"
+         },
+         {
+          "s": 13.2,
+          "e": 19.5,
+          "l": "Place the small white drawer in the top drawer"
+         },
+         {
+          "s": 19.5,
+          "e": 28.5,
+          "l": "Close the drawer"
+         }
+        ]
+       },
+       {
+        "name": "Gemini 4 Carbon",
+        "kind": "carbon",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 12.6,
+          "l": "pick up the small white drawer"
+         },
+         {
+          "s": 12.6,
+          "e": 19.7,
+          "l": "put the small white drawer in the top drawer"
+         },
+         {
+          "s": 19.7,
+          "e": 28.9,
+          "l": "close the top drawer"
+         }
+        ]
+       },
+       {
+        "name": "Pegasus 1.6",
+        "kind": "pegasus",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 13.5,
+          "l": "picking up the small white drawer"
+         },
+         {
+          "s": 13.5,
+          "e": 20.5,
+          "l": "placing the small white drawer in the top drawer"
+         },
+         {
+          "s": 20.5,
+          "e": 28.5,
+          "l": "closing the drawer"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "galaxea_047",
+    "title": "Dual-arm robot: pouring powder",
+    "src": "assets/blog/video-chunker/galaxea_047.mp4",
+    "duration": 13.43,
+    "views": [
+     {
+      "name": "",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 3.5,
+          "l": "Pick up the cup with the right arm"
+         },
+         {
+          "s": 3.5,
+          "e": 8.5,
+          "l": "Pour the powder into the blue tray with the right arm"
+         },
+         {
+          "s": 8.5,
+          "e": 11.0,
+          "l": "Place the cup on the table with the right arm"
+         }
+        ]
+       },
+       {
+        "name": "Gemini 4 Carbon",
+        "kind": "carbon",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 4.2,
+          "l": "pick up the cup"
+         },
+         {
+          "s": 4.2,
+          "e": 8.8,
+          "l": "pour the powder into the tray"
+         },
+         {
+          "s": 8.8,
+          "e": 12.1,
+          "l": "place the cup on the table"
+         }
+        ]
+       },
+       {
+        "name": "Pegasus 1.6",
+        "kind": "pegasus",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 4.5,
+          "l": "picking up the cup"
+         },
+         {
+          "s": 4.5,
+          "e": 11.5,
+          "l": "pouring the powder into the tray"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "homer_60",
+    "title": "First-person: putting things back on shelves",
+    "src": "assets/blog/video-chunker/homer_60.mp4",
+    "duration": 71.23,
+    "views": [
+     {
+      "name": "",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 1.4,
+          "l": "Pick up the stack of books on the floor"
+         },
+         {
+          "s": 1.4,
+          "e": 5.8,
+          "l": "Place the stack of books on the middle shelf"
+         },
+         {
+          "s": 5.8,
+          "e": 8.5,
+          "l": "Pick up the stack of books on the floor"
+         },
+         {
+          "s": 8.5,
+          "e": 14.1,
+          "l": "Place the stack of books on the middle shelf"
+         },
+         {
+          "s": 14.1,
+          "e": 16.6,
+          "l": "Pick up the stack of books on the floor"
+         },
+         {
+          "s": 16.6,
+          "e": 21.9,
+          "l": "Place the stack of books on the middle shelf"
+         },
+         {
+          "s": 21.9,
+          "e": 25.2,
+          "l": "Pick up the stack of books on the floor"
+         },
+         {
+          "s": 25.2,
+          "e": 31.2,
+          "l": "Place the stack of books on the middle shelf"
+         },
+         {
+          "s": 31.2,
+          "e": 33.4,
+          "l": "Pick up the stack of books on the floor"
+         },
+         {
+          "s": 33.4,
+          "e": 40.7,
+          "l": "Place the stack of books on the middle shelf"
+         },
+         {
+          "s": 40.7,
+          "e": 42.8,
+          "l": "Pick up the book on the floor"
+         },
+         {
+          "s": 42.8,
+          "e": 46.1,
+          "l": "Place the book on the middle shelf"
+         },
+         {
+          "s": 46.1,
+          "e": 47.7,
+          "l": "Pick up the book on the floor"
+         },
+         {
+          "s": 47.7,
+          "e": 50.9,
+          "l": "Place the book on the middle shelf"
+         },
+         {
+          "s": 50.9,
+          "e": 52.6,
+          "l": "Pick up the book on the floor"
+         },
+         {
+          "s": 52.6,
+          "e": 55.1,
+          "l": "Place the book on the middle shelf"
+         },
+         {
+          "s": 55.1,
+          "e": 58.5,
+          "l": "Pick up the stack of books on the floor"
+         },
+         {
+          "s": 58.5,
+          "e": 68.0,
+          "l": "Place the stack of books on the middle shelf"
+         },
+         {
+          "s": 68.0,
+          "e": 71.2,
+          "l": "Look at the books on the shelf"
+         }
+        ]
+       },
+       {
+        "name": "Gemini 4 Carbon",
+        "kind": "carbon",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 2.4,
+          "l": "Pick up books"
+         },
+         {
+          "s": 2.4,
+          "e": 5.5,
+          "l": "Place books on shelf"
+         },
+         {
+          "s": 5.5,
+          "e": 10.2,
+          "l": "Pick up books"
+         },
+         {
+          "s": 10.2,
+          "e": 14.3,
+          "l": "Place books on shelf"
+         },
+         {
+          "s": 14.3,
+          "e": 17.6,
+          "l": "Pick up books"
+         },
+         {
+          "s": 17.6,
+          "e": 21.8,
+          "l": "Place books on shelf"
+         },
+         {
+          "s": 21.8,
+          "e": 26.5,
+          "l": "Pick up books"
+         },
+         {
+          "s": 26.5,
+          "e": 30.8,
+          "l": "Place books on shelf"
+         },
+         {
+          "s": 30.8,
+          "e": 34.4,
+          "l": "Pick up books"
+         },
+         {
+          "s": 34.4,
+          "e": 40.8,
+          "l": "Place books on shelf"
+         },
+         {
+          "s": 40.8,
+          "e": 43.3,
+          "l": "Pick up book"
+         },
+         {
+          "s": 43.3,
+          "e": 45.7,
+          "l": "Place book on shelf"
+         },
+         {
+          "s": 45.7,
+          "e": 48.3,
+          "l": "Pick up book"
+         },
+         {
+          "s": 48.3,
+          "e": 50.8,
+          "l": "Place book on shelf"
+         },
+         {
+          "s": 50.8,
+          "e": 53.0,
+          "l": "Pick up book"
+         },
+         {
+          "s": 53.0,
+          "e": 55.2,
+          "l": "Place book on shelf"
+         },
+         {
+          "s": 55.2,
+          "e": 60.2,
+          "l": "Pick up books"
+         },
+         {
+          "s": 60.2,
+          "e": 67.8,
+          "l": "Place books on shelf"
+         }
+        ]
+       },
+       {
+        "name": "Pegasus 1.6",
+        "kind": "pegasus",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 6.1,
+          "l": "Picking up and placing the first stack of books"
+         },
+         {
+          "s": 6.1,
+          "e": 14.5,
+          "l": "Picking up and placing the second stack of books"
+         },
+         {
+          "s": 14.5,
+          "e": 22.3,
+          "l": "Picking up and placing the third stack of books"
+         },
+         {
+          "s": 22.3,
+          "e": 31.8,
+          "l": "Picking up and placing the fourth stack of books"
+         },
+         {
+          "s": 31.8,
+          "e": 41.1,
+          "l": "Picking up and placing the fifth stack of books"
+         },
+         {
+          "s": 41.1,
+          "e": 46.0,
+          "l": "Picking up and placing the sixth book"
+         },
+         {
+          "s": 46.0,
+          "e": 51.3,
+          "l": "Picking up and placing the seventh book"
+         },
+         {
+          "s": 51.3,
+          "e": 55.6,
+          "l": "Picking up and placing the eighth book"
+         },
+         {
+          "s": 55.6,
+          "e": 71.2,
+          "l": "Picking up and placing the final stack of books"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "talk": {
+  "clips": [
+   {
+    "id": "talk",
+    "title": "Conference talk, two speakers",
+    "src": "assets/blog/video-chunker/talk.mp4",
+    "duration": 981.46,
+    "views": [
+     {
+      "name": "",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "colorBy": "person_speaking",
+        "segs": [
+         {
+          "s": 21.9,
+          "e": 79.6,
+          "l": "Introduction",
+          "m": {
+           "person_speaking": "Barry Zhang",
+           "speaker_dress": "dark blue sweater, light brown pants",
+           "speaker_demography": "young adult, male, asian"
+          }
+         },
+         {
+          "s": 79.6,
+          "e": 175.7,
+          "l": "The problem with building agents",
+          "m": {
+           "person_speaking": "Barry Zhang",
+           "speaker_dress": "dark blue sweater, light brown pants",
+           "speaker_demography": "young adult, male, asian"
+          }
+         },
+         {
+          "s": 175.7,
+          "e": 298.7,
+          "l": "Introducing agent skills",
+          "m": {
+           "person_speaking": "Barry Zhang",
+           "speaker_dress": "dark blue sweater, light brown pants",
+           "speaker_demography": "young adult, male, asian"
+          }
+         },
+         {
+          "s": 298.7,
+          "e": 447.8,
+          "l": "The skills ecosystem",
+          "m": {
+           "person_speaking": "Mahesh Murag",
+           "speaker_dress": "blue polo shirt, black pants",
+           "speaker_demography": "young adult, male, south asian"
+          }
+         },
+         {
+          "s": 447.8,
+          "e": 545.6,
+          "l": "Trends in the skills ecosystem",
+          "m": {
+           "person_speaking": "Mahesh Murag",
+           "speaker_dress": "blue polo shirt, black pants",
+           "speaker_demography": "young adult, male, south asian"
+          }
+         },
+         {
+          "s": 545.6,
+          "e": 608.7,
+          "l": "Skills the complete picture",
+          "m": {
+           "person_speaking": "Mahesh Murag",
+           "speaker_dress": "blue polo shirt, black pants",
+           "speaker_demography": "young adult, male, south asian"
+          }
+         },
+         {
+          "s": 608.7,
+          "e": 804.7,
+          "l": "Exploring how skills evolve",
+          "m": {
+           "person_speaking": "Mahesh Murag",
+           "speaker_dress": "blue polo shirt, black pants",
+           "speaker_demography": "young adult, male, south asian"
+          }
+         },
+         {
+          "s": 804.7,
+          "e": 871.0,
+          "l": "Skills as a step towards continuous learning",
+          "m": {
+           "person_speaking": "Barry Zhang",
+           "speaker_dress": "dark blue sweater, light brown pants",
+           "speaker_demography": "young adult, male, asian"
+          }
+         },
+         {
+          "s": 871.0,
+          "e": 943.3,
+          "l": "Moving up the stack",
+          "m": {
+           "person_speaking": "Barry Zhang",
+           "speaker_dress": "dark blue sweater, light brown pants",
+           "speaker_demography": "young adult, male, asian"
+          }
+         },
+         {
+          "s": 943.3,
+          "e": 980.7,
+          "l": "Closing",
+          "m": {
+           "person_speaking": "Mahesh Murag",
+           "speaker_dress": "blue polo shirt, black pants",
+           "speaker_demography": "young adult, male, south asian"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ads": {
+  "clips": [
+   {
+    "id": "ads",
+    "title": "Race highlights, brand banners",
+    "src": "assets/blog/video-chunker/f1_banners.mp4",
+    "duration": 267.26,
+    "views": [
+     {
+      "name": "",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 11.0,
+          "e": 15.0,
+          "l": "Louis Vuitton banner over track",
+          "m": {
+           "brand_name": "Louis Vuitton",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 28.0,
+          "e": 29.3,
+          "l": "PwC banner along track",
+          "m": {
+           "brand_name": "PwC",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 29.3,
+          "e": 34.7,
+          "l": "PwC banner along track",
+          "m": {
+           "brand_name": "PwC",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 34.7,
+          "e": 41.2,
+          "l": "Crypto.com banner along track",
+          "m": {
+           "brand_name": "Crypto.com",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 41.2,
+          "e": 43.7,
+          "l": "Archer banner along track",
+          "m": {
+           "brand_name": "Archer",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 43.7,
+          "e": 47.2,
+          "l": "Las Vegas banner along track",
+          "m": {
+           "brand_name": "Las Vegas",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 47.2,
+          "e": 49.6,
+          "l": "TAG Heuer banner along track",
+          "m": {
+           "brand_name": "TAG Heuer",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 91.0,
+          "e": 97.3,
+          "l": "TAG Heuer banner along track",
+          "m": {
+           "brand_name": "TAG Heuer",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 97.3,
+          "e": 100.2,
+          "l": "Zoox banner along track",
+          "m": {
+           "brand_name": "Zoox",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 100.2,
+          "e": 102.8,
+          "l": "Qatar Airways banner along track",
+          "m": {
+           "brand_name": "Qatar Airways",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 102.8,
+          "e": 108.7,
+          "l": "Louis Vuitton banner over track",
+          "m": {
+           "brand_name": "Louis Vuitton",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 108.7,
+          "e": 112.7,
+          "l": "Louis Vuitton banner along track",
+          "m": {
+           "brand_name": "Louis Vuitton",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 112.7,
+          "e": 117.0,
+          "l": "Salesforce and Qatar Airways banners",
+          "m": {
+           "brand_name": "Salesforce, Qatar Airways",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 148.5,
+          "e": 152.1,
+          "l": "Zoox banner along track",
+          "m": {
+           "brand_name": "Zoox",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 152.1,
+          "e": 155.3,
+          "l": "Qatar Airways banner along track",
+          "m": {
+           "brand_name": "Qatar Airways",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 157.4,
+          "e": 159.0,
+          "l": "Heineken banner along track",
+          "m": {
+           "brand_name": "Heineken",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 159.0,
+          "e": 161.0,
+          "l": "Goodyear banner along track",
+          "m": {
+           "brand_name": "Goodyear",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 161.0,
+          "e": 164.2,
+          "l": "Santander banner along track",
+          "m": {
+           "brand_name": "Santander",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 169.7,
+          "e": 174.1,
+          "l": "Aramco banner along track",
+          "m": {
+           "brand_name": "Aramco",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 174.1,
+          "e": 175.4,
+          "l": "Crypto.com banner along track",
+          "m": {
+           "brand_name": "Crypto.com",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 180.9,
+          "e": 183.9,
+          "l": "OpenAI banner along track",
+          "m": {
+           "brand_name": "OpenAI",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 189.7,
+          "e": 196.1,
+          "l": "Heineken banner along track",
+          "m": {
+           "brand_name": "Heineken",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 196.1,
+          "e": 199.9,
+          "l": "Qatar banner along track",
+          "m": {
+           "brand_name": "Qatar",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 246.4,
+          "e": 250.6,
+          "l": "Louis Vuitton banner over track",
+          "m": {
+           "brand_name": "Louis Vuitton",
+           "placement": "trackside banner"
+          }
+         },
+         {
+          "s": 255.2,
+          "e": 258.2,
+          "l": "TAG Heuer banner along track",
+          "m": {
+           "brand_name": "TAG Heuer",
+           "placement": "trackside banner"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "steps": {
+  "clips": [
+   {
+    "id": "steps",
+    "title": "How to make a cappuccino",
+    "src": "assets/blog/video-chunker/cappuccino.mp4",
+    "duration": 112.04,
+    "views": [
+     {
+      "name": "",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 6.0,
+          "e": 12.9,
+          "l": "Clean machine and grinder",
+          "m": {
+           "detailed_step_instruction": "Wipe down the espresso machine and remove the coffee grinder hopper."
+          }
+         },
+         {
+          "s": 12.9,
+          "e": 25.4,
+          "l": "Grind coffee",
+          "m": {
+           "detailed_step_instruction": "Place the portafilter on the scales and scoop ground coffee into the portafilter."
+          }
+         },
+         {
+          "s": 25.4,
+          "e": 37.7,
+          "l": "Distribute coffee",
+          "m": {
+           "detailed_step_instruction": "Tap the portafilter to distribute the coffee evenly."
+          }
+         },
+         {
+          "s": 37.7,
+          "e": 40.5,
+          "l": "Tamp coffee",
+          "m": {
+           "detailed_step_instruction": "Press down on the coffee with the tamper."
+          }
+         },
+         {
+          "s": 40.5,
+          "e": 44.2,
+          "l": "Purge espresso machine",
+          "m": {
+           "detailed_step_instruction": "Press the button to purge the espresso machine."
+          }
+         },
+         {
+          "s": 44.2,
+          "e": 46.5,
+          "l": "Insert portafilter",
+          "m": {
+           "detailed_step_instruction": "Insert the portafilter into the group head."
+          }
+         },
+         {
+          "s": 46.5,
+          "e": 49.6,
+          "l": "Prepare cup",
+          "m": {
+           "detailed_step_instruction": "Place the cup on the scales under the portafilter."
+          }
+         },
+         {
+          "s": 49.6,
+          "e": 57.4,
+          "l": "Brew espresso",
+          "m": {
+           "detailed_step_instruction": "Press the button to start the water flow."
+          }
+         },
+         {
+          "s": 57.4,
+          "e": 60.2,
+          "l": "Remove espresso",
+          "m": {
+           "detailed_step_instruction": "Remove the espresso from the scales."
+          }
+         },
+         {
+          "s": 60.2,
+          "e": 62.0,
+          "l": "Remove portafilter",
+          "m": {
+           "detailed_step_instruction": "Remove the portafilter from the group head."
+          }
+         },
+         {
+          "s": 62.0,
+          "e": 65.2,
+          "l": "Purge steam wand",
+          "m": {
+           "detailed_step_instruction": "Press the button to purge the steam wand."
+          }
+         },
+         {
+          "s": 65.2,
+          "e": 68.2,
+          "l": "Prepare milk",
+          "m": {
+           "detailed_step_instruction": "Pour milk into the milk jug."
+          }
+         },
+         {
+          "s": 68.2,
+          "e": 91.6,
+          "l": "Steam milk",
+          "m": {
+           "detailed_step_instruction": "Turn on the steam wand and steam the milk."
+          }
+         },
+         {
+          "s": 91.6,
+          "e": 95.3,
+          "l": "Swirl milk",
+          "m": {
+           "detailed_step_instruction": "Tap the milk jug on the counter to remove bubbles."
+          }
+         },
+         {
+          "s": 95.3,
+          "e": 102.3,
+          "l": "Pour milk",
+          "m": {
+           "detailed_step_instruction": "Pour the milk into the espresso."
+          }
+         },
+         {
+          "s": 102.3,
+          "e": 104.4,
+          "l": "Clean steam wand",
+          "m": {
+           "detailed_step_instruction": "Wipe down the steam wand and press the button to purge the steam wand."
+          }
+         },
+         {
+          "s": 104.4,
+          "e": 109.2,
+          "l": "Serve cappuccino",
+          "m": {
+           "detailed_step_instruction": "Place the cappuccino on the wooden board."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "robotics": {
+  "robointer_droid_000024": {
+   "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: Put the tomato inside the silver bowl\nmetadata_fields: []\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}",
+   "corrected": false,
+   "clips": [
+    {
+     "id": "robointer_droid_000024",
+     "title": "Single-arm robot: tomato into a bowl",
+     "src": "assets/blog/video-chunker/robointer_droid_000024.mp4",
+     "duration": 18.0,
+     "task": "Put the tomato inside the silver bowl",
+     "views": [
+      {
+       "name": "",
+       "reasoning": "The user wants me to identify the segments of the video for the task of putting the tomato into the silver bowl.\n\n1.  **Pick up the tomato**: The robot arm reaches down to the table, grasps the red tomato, and lifts it. This happens from the start of the video until about 10.8 seconds.\n2.  **Place the tomato in the silver bowl**: The robot arm moves the tomato over the silver bowl and drops it inside. This happens from 10.8 seconds until the end of the video.\n\nI will structure the JSON output with these two chunks.",
+       "tracks": [
+        {
+         "name": "Tempora-1",
+         "kind": "ours",
+         "segs": [
+          {
+           "s": 0.0,
+           "e": 10.8,
+           "l": "Pick up the tomato on the table"
+          },
+          {
+           "s": 10.8,
+           "e": 16.3,
+           "l": "Place the tomato in the silver bowl"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "robointer_droid_000006": {
+   "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: Remove the pen from the mug and put it on the table\nmetadata_fields: []\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}",
+   "corrected": false,
+   "clips": [
+    {
+     "id": "robointer_droid_000006",
+     "title": "Single-arm robot: pen out of a mug",
+     "src": "assets/blog/video-chunker/robointer_droid_000006.mp4",
+     "duration": 12.6,
+     "task": "Remove the pen from the mug and put it on the table",
+     "views": [
+      {
+       "name": "",
+       "reasoning": "The user wants me to break down the video into chunks based on the actions performed.\n\n1.  **Pick up the pen from the cup**: The robot arm reaches into the red cup and grabs the pen. This happens from the start of the video until about 8.0 seconds.\n2.  **Place the pen on the table**: The robot arm moves the pen from the cup and places it down on the table surface. This happens from 8.0 seconds to the end of the video.\n\nI will structure the JSON output with these two chunks.",
+       "tracks": [
+        {
+         "name": "Tempora-1",
+         "kind": "ours",
+         "segs": [
+          {
+           "s": 0.0,
+           "e": 8.0,
+           "l": "Pick up the pen from the cup"
+          },
+          {
+           "s": 8.0,
+           "e": 12.6,
+           "l": "Place the pen on the table"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "galaxea_009": {
+   "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: on the green table,place the food in the right basket with the right gripper, and place the non food items in the left basket with the left gripper.\nmetadata_fields: []\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}",
+   "corrected": true,
+   "clips": [
+    {
+     "id": "galaxea_009",
+     "title": "Dual-arm robot: sorting 7 items into two baskets",
+     "src": "assets/blog/video-chunker/galaxea_009.mp4",
+     "duration": 40.17,
+     "task": "on the green table,place the food in the right basket with the right gripper, and place the non food items in the left basket with the left gripper.",
+     "views": [
+      {
+       "name": "",
+       "tracks": [
+        {
+         "name": "Tempora-1",
+         "kind": "ours",
+         "segs": [
+          {
+           "s": 0.0,
+           "e": 3.0,
+           "l": "Pick up the water bottle with the right arm"
+          },
+          {
+           "s": 3.0,
+           "e": 5.0,
+           "l": "Place the water bottle in the right basket with the right arm"
+          },
+          {
+           "s": 5.0,
+           "e": 8.1,
+           "l": "Pick up the cola can with the right arm"
+          },
+          {
+           "s": 8.1,
+           "e": 10.1,
+           "l": "Place the cola can in the right basket with the right arm"
+          },
+          {
+           "s": 10.1,
+           "e": 12.3,
+           "l": "Pick up the pink spray bottle with the right arm"
+          },
+          {
+           "s": 12.3,
+           "e": 15.0,
+           "l": "Place the pink spray bottle in the left basket with the right arm"
+          },
+          {
+           "s": 15.0,
+           "e": 18.4,
+           "l": "Pick up the spoon with the left arm"
+          },
+          {
+           "s": 18.4,
+           "e": 21.5,
+           "l": "Place the spoon in the left basket with the left arm"
+          },
+          {
+           "s": 21.5,
+           "e": 24.1,
+           "l": "Pick up the blue towel with the left arm"
+          },
+          {
+           "s": 24.1,
+           "e": 26.1,
+           "l": "Place the blue towel in the left basket with the left arm"
+          },
+          {
+           "s": 26.1,
+           "e": 28.7,
+           "l": "Pick up the lemon with the left arm"
+          },
+          {
+           "s": 28.7,
+           "e": 31.4,
+           "l": "Place the lemon on the table with the left arm"
+          },
+          {
+           "s": 31.4,
+           "e": 33.5,
+           "l": "Pick up the lemon with the right arm"
+          },
+          {
+           "s": 33.5,
+           "e": 37.1,
+           "l": "Place the lemon in the right basket with the right arm"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "galaxea_002": {
+   "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: rearrange the word baai as brain.\nmetadata_fields: []\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}",
+   "corrected": true,
+   "clips": [
+    {
+     "id": "galaxea_002",
+     "title": "Dual-arm robot: spelling BRAIN with craft sticks",
+     "src": "assets/blog/video-chunker/galaxea_002.mp4",
+     "duration": 43.83,
+     "task": "rearrange the word baai as brain.",
+     "views": [
+      {
+       "name": "",
+       "tracks": [
+        {
+         "name": "Tempora-1",
+         "kind": "ours",
+         "segs": [
+          {
+           "s": 0.0,
+           "e": 5.6,
+           "l": "Pick up the pink stick with the left arm"
+          },
+          {
+           "s": 5.6,
+           "e": 6.9,
+           "l": "Place the pink stick on the table with the left arm"
+          },
+          {
+           "s": 6.9,
+           "e": 8.2,
+           "l": "Pick up the pink stick with the left arm"
+          },
+          {
+           "s": 8.2,
+           "e": 10.9,
+           "l": "Place the pink stick on the table with the left arm"
+          },
+          {
+           "s": 10.9,
+           "e": 13.3,
+           "l": "Pick up the pink stick with the left arm"
+          },
+          {
+           "s": 13.3,
+           "e": 15.1,
+           "l": "Place the pink stick on the table with the left arm"
+          },
+          {
+           "s": 15.1,
+           "e": 17.5,
+           "l": "Pick up the red curved stick with the left arm"
+          },
+          {
+           "s": 17.5,
+           "e": 20.2,
+           "l": "Place the red curved stick on the table with the left arm"
+          },
+          {
+           "s": 20.2,
+           "e": 23.9,
+           "l": "Pick up the purple stick with the left arm"
+          },
+          {
+           "s": 23.9,
+           "e": 26.5,
+           "l": "Place the purple stick on the table with the left arm"
+          },
+          {
+           "s": 26.5,
+           "e": 30.4,
+           "l": "Adjust the purple stick with the left arm"
+          },
+          {
+           "s": 30.4,
+           "e": 32.4,
+           "l": "Pick up the pink stick with the right arm"
+          },
+          {
+           "s": 32.4,
+           "e": 34.0,
+           "l": "Place the pink stick on the table with the right arm"
+          },
+          {
+           "s": 34.0,
+           "e": 35.3,
+           "l": "Pick up the blue stick with the right arm"
+          },
+          {
+           "s": 35.3,
+           "e": 37.6,
+           "l": "Place the blue stick on the table with the right arm"
+          },
+          {
+           "s": 37.6,
+           "e": 38.9,
+           "l": "Pick up the pink stick with the right arm"
+          },
+          {
+           "s": 38.9,
+           "e": 42.2,
+           "l": "Place the pink stick on the table with the right arm"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "galaxea_073": {
+   "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: use the gripper to open the drawer and close the red drawer.\nmetadata_fields: []\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}",
+   "corrected": false,
+   "clips": [
+    {
+     "id": "galaxea_073",
+     "title": "Dual-arm robot: open and close a drawer",
+     "src": "assets/blog/video-chunker/galaxea_073.mp4",
+     "duration": 14.87,
+     "task": "use the gripper to open the drawer and close the red drawer.",
+     "views": [
+      {
+       "name": "",
+       "reasoning": "The user wants me to break down the video into segments based on the actions performed.\n\n1.  **Open the drawer**: The robot arm reaches for the handle of the red drawer and pulls it open. This happens from the start until about 7.0 seconds.\n2.  **Close the drawer**: The robot arm pushes the drawer back into the closed position. This happens from about 7.0 seconds to the end.\n\nLet me verify the timestamps.\n- 0.0 to 7.0: The arm grasps the handle and pulls the drawer open.\n- 7.0 to 12.7: The arm pushes the drawer closed.\n\nSo the two chunks are:\n1. Open the drawer (0.0 - 7.0)\n2. Close the drawer (7.0 - 12.7)",
+       "tracks": [
+        {
+         "name": "Tempora-1",
+         "kind": "ours",
+         "segs": [
+          {
+           "s": 0.0,
+           "e": 7.0,
+           "l": "Open the drawer"
+          },
+          {
+           "s": 7.0,
+           "e": 12.7,
+           "l": "Close the drawer"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "homer_59": {
+   "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: Record yourself picking a single item from a home shelf, bookcase, or closet. Show the full reach-and-grab motion with your hands visible.\nmetadata_fields: []\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}",
+   "corrected": true,
+   "clips": [
+    {
+     "id": "homer_59",
+     "title": "First-person: books onto a shelf",
+     "src": "assets/blog/video-chunker/homer_59.mp4",
+     "duration": 60.67,
+     "task": "Record yourself picking a single item from a home shelf, bookcase, or closet. Show the full reach-and-grab motion with your hands visible.",
+     "views": [
+      {
+       "name": "",
+       "tracks": [
+        {
+         "name": "Tempora-1",
+         "kind": "ours",
+         "segs": [
+          {
+           "s": 0.0,
+           "e": 1.2,
+           "l": "Pick up a stack of books"
+          },
+          {
+           "s": 1.2,
+           "e": 4.6,
+           "l": "Place the books on the shelf"
+          },
+          {
+           "s": 4.6,
+           "e": 6.7,
+           "l": "Pick up a stack of books"
+          },
+          {
+           "s": 6.7,
+           "e": 11.2,
+           "l": "Place the books on the shelf"
+          },
+          {
+           "s": 11.2,
+           "e": 13.3,
+           "l": "Pick up a stack of books"
+          },
+          {
+           "s": 13.3,
+           "e": 17.6,
+           "l": "Place the books on the shelf"
+          },
+          {
+           "s": 17.6,
+           "e": 20.1,
+           "l": "Pick up a stack of books"
+          },
+          {
+           "s": 20.1,
+           "e": 25.2,
+           "l": "Place the books on the shelf"
+          },
+          {
+           "s": 25.2,
+           "e": 27.5,
+           "l": "Pick up a stack of books"
+          },
+          {
+           "s": 27.5,
+           "e": 32.2,
+           "l": "Place the books on the shelf"
+          },
+          {
+           "s": 32.2,
+           "e": 34.4,
+           "l": "Pick up a stack of books"
+          },
+          {
+           "s": 34.4,
+           "e": 37.7,
+           "l": "Place the books on the shelf"
+          },
+          {
+           "s": 37.7,
+           "e": 40.2,
+           "l": "Pick up a stack of books"
+          },
+          {
+           "s": 40.2,
+           "e": 43.7,
+           "l": "Place the books on the shelf"
+          },
+          {
+           "s": 43.7,
+           "e": 45.6,
+           "l": "Pick up a stack of books"
+          },
+          {
+           "s": 45.6,
+           "e": 48.1,
+           "l": "Place the books on the shelf"
+          },
+          {
+           "s": 48.1,
+           "e": 50.0,
+           "l": "Pick up a stack of books"
+          },
+          {
+           "s": 50.0,
+           "e": 53.4,
+           "l": "Place the books on the shelf"
+          },
+          {
+           "s": 53.4,
+           "e": 55.2,
+           "l": "Pick up a book"
+          },
+          {
+           "s": 55.2,
+           "e": 58.0,
+           "l": "Place the book on the shelf"
+          },
+          {
+           "s": 58.0,
+           "e": 60.7,
+           "l": "Push the box"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "homer_12": {
+   "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: open, inspect and close all containers, bottles and jars in front of you\nmetadata_fields: []\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}",
+   "corrected": true,
+   "clips": [
+    {
+     "id": "homer_12",
+     "title": "First-person: open, check and close nine containers",
+     "src": "assets/blog/video-chunker/homer_12.mp4",
+     "duration": 124.66,
+     "task": "open, inspect and close all containers, bottles and jars in front of you",
+     "views": [
+      {
+       "name": "",
+       "tracks": [
+        {
+         "name": "Tempora-1",
+         "kind": "ours",
+         "segs": [
+          {
+           "s": 0.0,
+           "e": 1.9,
+           "l": "Pick up the blue container"
+          },
+          {
+           "s": 1.9,
+           "e": 4.8,
+           "l": "Open the blue container"
+          },
+          {
+           "s": 4.8,
+           "e": 6.2,
+           "l": "Close the blue container"
+          },
+          {
+           "s": 6.2,
+           "e": 8.2,
+           "l": "Open the blue container"
+          },
+          {
+           "s": 8.2,
+           "e": 9.6,
+           "l": "Close the blue container"
+          },
+          {
+           "s": 9.6,
+           "e": 11.1,
+           "l": "Place the blue container on the countertop"
+          },
+          {
+           "s": 11.1,
+           "e": 12.2,
+           "l": "Pick up the red container"
+          },
+          {
+           "s": 12.2,
+           "e": 15.4,
+           "l": "Open the red container"
+          },
+          {
+           "s": 15.4,
+           "e": 19.9,
+           "l": "Close the red container"
+          },
+          {
+           "s": 19.9,
+           "e": 21.7,
+           "l": "Place the red container on the countertop"
+          },
+          {
+           "s": 21.7,
+           "e": 22.8,
+           "l": "Pick up the black container"
+          },
+          {
+           "s": 22.8,
+           "e": 25.3,
+           "l": "Open the black container"
+          },
+          {
+           "s": 25.3,
+           "e": 27.7,
+           "l": "Close the black container"
+          },
+          {
+           "s": 27.7,
+           "e": 29.0,
+           "l": "Place the black container on the countertop"
+          },
+          {
+           "s": 29.0,
+           "e": 30.1,
+           "l": "Pick up the orange container"
+          },
+          {
+           "s": 30.1,
+           "e": 33.4,
+           "l": "Open the orange container"
+          },
+          {
+           "s": 33.4,
+           "e": 36.5,
+           "l": "Close the orange container"
+          },
+          {
+           "s": 36.5,
+           "e": 38.1,
+           "l": "Place the orange container on the countertop"
+          },
+          {
+           "s": 38.1,
+           "e": 39.2,
+           "l": "Pick up the blue container"
+          },
+          {
+           "s": 39.2,
+           "e": 41.2,
+           "l": "Open the blue container"
+          },
+          {
+           "s": 41.2,
+           "e": 43.3,
+           "l": "Close the blue container"
+          },
+          {
+           "s": 43.3,
+           "e": 46.2,
+           "l": "Open the blue container"
+          },
+          {
+           "s": 46.2,
+           "e": 49.2,
+           "l": "Close the blue container"
+          },
+          {
+           "s": 49.2,
+           "e": 50.8,
+           "l": "Place the blue container on the countertop"
+          },
+          {
+           "s": 50.8,
+           "e": 51.9,
+           "l": "Pick up the metal container"
+          },
+          {
+           "s": 51.9,
+           "e": 53.6,
+           "l": "Open the metal container"
+          },
+          {
+           "s": 53.6,
+           "e": 57.2,
+           "l": "Close the metal container"
+          },
+          {
+           "s": 57.2,
+           "e": 58.3,
+           "l": "Open the metal container"
+          },
+          {
+           "s": 58.3,
+           "e": 60.0,
+           "l": "Close the metal container"
+          },
+          {
+           "s": 60.0,
+           "e": 61.8,
+           "l": "Place the metal container on the countertop"
+          },
+          {
+           "s": 61.8,
+           "e": 63.0,
+           "l": "Pick up the pink container"
+          },
+          {
+           "s": 63.0,
+           "e": 67.0,
+           "l": "Open the pink container"
+          },
+          {
+           "s": 67.0,
+           "e": 70.9,
+           "l": "Close the pink container"
+          },
+          {
+           "s": 70.9,
+           "e": 72.5,
+           "l": "Place the pink container on the countertop"
+          },
+          {
+           "s": 72.5,
+           "e": 73.6,
+           "l": "Pick up the green container"
+          },
+          {
+           "s": 73.6,
+           "e": 77.2,
+           "l": "Open the green container"
+          },
+          {
+           "s": 77.2,
+           "e": 82.3,
+           "l": "Close the green container"
+          },
+          {
+           "s": 82.3,
+           "e": 83.7,
+           "l": "Place the green container on the countertop"
+          },
+          {
+           "s": 83.7,
+           "e": 85.2,
+           "l": "Pick up the blue container"
+          },
+          {
+           "s": 85.2,
+           "e": 86.5,
+           "l": "Open the blue container"
+          },
+          {
+           "s": 86.5,
+           "e": 88.6,
+           "l": "Close the blue container"
+          },
+          {
+           "s": 88.6,
+           "e": 90.5,
+           "l": "Place the blue container on the countertop"
+          },
+          {
+           "s": 90.5,
+           "e": 91.6,
+           "l": "Pick up the blue container"
+          },
+          {
+           "s": 91.6,
+           "e": 93.4,
+           "l": "Open the blue container"
+          },
+          {
+           "s": 93.4,
+           "e": 96.1,
+           "l": "Close the blue container"
+          },
+          {
+           "s": 96.1,
+           "e": 98.0,
+           "l": "Place the blue container on the countertop"
+          },
+          {
+           "s": 98.0,
+           "e": 99.2,
+           "l": "Pick up the pink container"
+          },
+          {
+           "s": 99.2,
+           "e": 104.1,
+           "l": "Open the pink container"
+          },
+          {
+           "s": 104.1,
+           "e": 107.4,
+           "l": "Close the pink container"
+          },
+          {
+           "s": 107.4,
+           "e": 109.4,
+           "l": "Place the pink container on the countertop"
+          },
+          {
+           "s": 109.4,
+           "e": 110.5,
+           "l": "Pick up the red container"
+          },
+          {
+           "s": 110.5,
+           "e": 113.5,
+           "l": "Open the red container"
+          },
+          {
+           "s": 113.5,
+           "e": 117.3,
+           "l": "Close the red container"
+          },
+          {
+           "s": 117.3,
+           "e": 119.1,
+           "l": "Place the red container on the countertop"
+          },
+          {
+           "s": 119.1,
+           "e": 120.2,
+           "l": "Pick up the metal container"
+          },
+          {
+           "s": 120.2,
+           "e": 121.6,
+           "l": "Open the metal container"
+          },
+          {
+           "s": 121.6,
+           "e": 123.4,
+           "l": "Close the metal container"
+          },
+          {
+           "s": 123.4,
+           "e": 124.7,
+           "l": "Place the metal container on the countertop"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "homer_5": {
+   "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: use a cloth to dust white shelf\nmetadata_fields: []\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}",
+   "corrected": true,
+   "clips": [
+    {
+     "id": "homer_5",
+     "title": "First-person: dusting a two-level shelf",
+     "src": "assets/blog/video-chunker/homer_5.mp4",
+     "duration": 129.47,
+     "task": "use a cloth to dust white shelf",
+     "views": [
+      {
+       "name": "",
+       "tracks": [
+        {
+         "name": "Tempora-1",
+         "kind": "ours",
+         "segs": [
+          {
+           "s": 0.0,
+           "e": 4.7,
+           "l": "Wipe the top of the shelf with the pink cloth"
+          },
+          {
+           "s": 4.7,
+           "e": 11.1,
+           "l": "Wipe the lower shelf with the pink cloth"
+          },
+          {
+           "s": 11.1,
+           "e": 20.1,
+           "l": "Wipe the top of the shelf with the pink cloth"
+          },
+          {
+           "s": 20.1,
+           "e": 28.6,
+           "l": "Wipe the top of the shelf with the pink cloth"
+          },
+          {
+           "s": 28.6,
+           "e": 43.8,
+           "l": "Wipe the lower shelf with the pink cloth"
+          },
+          {
+           "s": 43.8,
+           "e": 68.0,
+           "l": "Wipe the top of the shelf with the pink cloth"
+          },
+          {
+           "s": 68.0,
+           "e": 73.8,
+           "l": "Wipe the lower shelf with the pink cloth"
+          },
+          {
+           "s": 73.8,
+           "e": 90.8,
+           "l": "Wipe the top of the shelf with the pink cloth"
+          },
+          {
+           "s": 90.8,
+           "e": 107.4,
+           "l": "Wipe the lower shelf with the pink cloth"
+          },
+          {
+           "s": 107.4,
+           "e": 129.5,
+           "l": "Wipe the top of the shelf with the pink cloth"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "cards": [
+  {
+   "title": "One segment, one completed event",
+   "body": "Pick and place are separate events. Pegasus 1.6 merged each pick with the place that follows it, so none of its segments match the annotation.",
+   "img": "assets/blog/video-chunker/galaxea_013_4.4.jpg",
+   "now": 4.4,
+   "duration": 22.1,
+   "wrongName": "Pegasus 1.6",
+   "wrong": [
+    {
+     "s": 0.0,
+     "e": 7.2,
+     "l": "The robot picks up the blue cup and places it in the left basket."
+    },
+    {
+     "s": 7.2,
+     "e": 14.5,
+     "l": "The robot picks up the black bottle and places it in the left basket."
+    },
+    {
+     "s": 14.5,
+     "e": 22.1,
+     "l": "The robot picks up the peach and places it in the right basket."
+    }
+   ],
+   "right": [
+    {
+     "s": 0.0,
+     "e": 4.37,
+     "l": "pick up the blue cup"
+    },
+    {
+     "s": 4.37,
+     "e": 6.49,
+     "l": "drop the blue cup into the black basket"
+    },
+    {
+     "s": 6.49,
+     "e": 11.27,
+     "l": "pick up the black dispenser from the green tray"
+    },
+    {
+     "s": 11.27,
+     "e": 13.13,
+     "l": "drop the black dispenser into the black basket"
+    },
+    {
+     "s": 13.13,
+     "e": 18.71,
+     "l": "pick up the peach from the green tray"
+    },
+    {
+     "s": 18.71,
+     "e": 20.04,
+     "l": "place the peach into the right basket"
+    }
+   ]
+  },
+  {
+   "title": "Moving the arm away is not an event",
+   "body": "Approach, grasp adjustment and retreat belong to the event they serve. Gemini 4 Carbon gave the retreat at the end its own segment, which counts as an extra prediction.",
+   "img": "assets/blog/video-chunker/robointer_droid_000045_35.6.jpg",
+   "now": 35.6,
+   "duration": 36.5,
+   "wrongName": "Gemini 4 Carbon",
+   "wrong": [
+    {
+     "s": 0.0,
+     "e": 10.7,
+     "l": "pick up the first object"
+    },
+    {
+     "s": 10.7,
+     "e": 15.8,
+     "l": "put the first object into the drawer"
+    },
+    {
+     "s": 15.8,
+     "e": 20.6,
+     "l": "pick up the second object"
+    },
+    {
+     "s": 20.6,
+     "e": 25.0,
+     "l": "put the second object into the drawer"
+    },
+    {
+     "s": 25.0,
+     "e": 34.4,
+     "l": "close the drawer"
+    },
+    {
+     "s": 34.4,
+     "e": 37.0,
+     "l": "retract the arm"
+    }
+   ],
+   "right": [
+    {
+     "s": 0.0,
+     "e": 11.67,
+     "l": "pick up the grey electronic meter from the table"
+    },
+    {
+     "s": 11.71,
+     "e": 15.84,
+     "l": "place the grey electronic meter into the drawer into the right most container"
+    },
+    {
+     "s": 15.84,
+     "e": 21.14,
+     "l": "pick up the grey electronic meter from the table"
+    },
+    {
+     "s": 21.16,
+     "e": 24.86,
+     "l": "place the grey electronic meter into the right most compartment of the drawer organizer"
+    },
+    {
+     "s": 24.86,
+     "e": 34.99,
+     "l": "push to the drawer to close the drawer"
+    }
+   ]
+  },
+  {
+   "title": "The boundary is the change of state",
+   "body": "The pick ends when the bottle has left the tray. Gemini 4 Carbon ended it 2.9 s later, so its place segment overlaps the annotated one by only 60 percent and does not count at the 0.75 threshold.",
+   "img": "assets/blog/video-chunker/robointer_droid_000030_15.1.jpg",
+   "now": 15.1,
+   "duration": 23.2,
+   "wrongName": "Gemini 4 Carbon",
+   "wrong": [
+    {
+     "s": 4.2,
+     "e": 18.0,
+     "l": "Pick up a bottle from the tray"
+    },
+    {
+     "s": 18.0,
+     "e": 23.0,
+     "l": "Put the bottle on the table"
+    }
+   ],
+   "right": [
+    {
+     "s": 0.0,
+     "e": 15.12,
+     "l": "pick up the left-most bottle on the in the wooden tray"
+    },
+    {
+     "s": 15.14,
+     "e": 22.36,
+     "l": "place the bottle on the table to the bottom right of the tray"
+    }
+   ]
+  }
+ ],
+ "crowd": {
+  "clips": [
+   {
+    "id": "crowd",
+    "title": "Audience cutaways in a 1963 newsreel",
+    "src": "assets/blog/video-chunker/ncaa_1963.mp4",
+    "duration": 128.8,
+    "views": [
+     {
+      "name": "",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 8.7,
+          "e": 16.6,
+          "l": "Audience shots and court logo",
+          "m": {
+           "description": "Wide shots of the packed arena audience and a close-up of the NCAA 1963 logo painted on the basketball court."
+          }
+         },
+         {
+          "s": 24.9,
+          "e": 26.2,
+          "l": "Cheerleader close-up",
+          "m": {
+           "description": "A close-up of a cheerleader in a white top and dark skirt clapping and cheering."
+          }
+         },
+         {
+          "s": 55.5,
+          "e": 57.0,
+          "l": "Press table and arena",
+          "m": {
+           "description": "A shot of the press table with photographers and the arena in the background."
+          }
+         },
+         {
+          "s": 59.5,
+          "e": 61.0,
+          "l": "Cheerleaders cheering",
+          "m": {
+           "description": "Cheerleaders in white tops and dark skirts cheer and clap."
+          }
+         },
+         {
+          "s": 78.9,
+          "e": 80.1,
+          "l": "Press table and arena",
+          "m": {
+           "description": "A shot of the press table with photographers and the arena in the background."
+          }
+         },
+         {
+          "s": 83.6,
+          "e": 85.0,
+          "l": "Cheerleader close-up",
+          "m": {
+           "description": "A close-up of a cheerleader in a white top and dark skirt clapping and cheering."
+          }
+         },
+         {
+          "s": 89.8,
+          "e": 91.3,
+          "l": "Coaches standing",
+          "m": {
+           "description": "Two coaches in dark suits stand and watch the game."
+          }
+         },
+         {
+          "s": 118.0,
+          "e": 121.0,
+          "l": "Scoreboard and audience",
+          "m": {
+           "description": "A shot of the scoreboard showing the final score and the audience in the background."
+          }
+         },
+         {
+          "s": 121.0,
+          "e": 128.8,
+          "l": "End title card",
+          "m": {
+           "description": "The end title card reading 'THE END Universal International NEWSREEL' and 'VOLUME No. 36 ISSUE No. 26'."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "presenter": {
+  "clips": [
+   {
+    "id": "presenter_tips",
+    "title": "Product walkthrough, presenter-only fine segments",
+    "src": "assets/blog/video-chunker/presenter_tips.mp4",
+    "duration": 146.58,
+    "views": [
+     {
+      "name": "",
+      "tracks": [
+       {
+        "name": "Tempora-1",
+        "kind": "ours",
+        "segs": [
+         {
+          "s": 0.0,
+          "e": 3.2,
+          "l": "Presenter introduces himself",
+          "m": {
+           "detailed_step_instruction": "Show the presenter standing in the living room, speaking to the camera with his name and title displayed on screen."
+          }
+         },
+         {
+          "s": 8.9,
+          "e": 14.2,
+          "l": "Presenter explains finding better deals",
+          "m": {
+           "detailed_step_instruction": "Show the presenter talking and gesturing with both hands as he introduces the first way to save money."
+          }
+         },
+         {
+          "s": 14.2,
+          "e": 18.3,
+          "l": "Presenter looks at phone",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left looking down at his phone while the phone mockup on the right displays the office chair product page."
+          }
+         },
+         {
+          "s": 18.3,
+          "e": 20.2,
+          "l": "Presenter continues looking at phone",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left still looking at his phone as the phone mockup on the right transitions to a new screen."
+          }
+         },
+         {
+          "s": 20.2,
+          "e": 27.0,
+          "l": "Presenter types on phone",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left typing on his phone while the phone mockup on the right shows the keyboard and the typed question about the office chair."
+          }
+         },
+         {
+          "s": 27.0,
+          "e": 29.9,
+          "l": "Presenter looks up and talks",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left looking up and speaking while the phone mockup on the right displays the AI's answer listing cheaper chair options."
+          }
+         },
+         {
+          "s": 29.9,
+          "e": 33.8,
+          "l": "Presenter types on phone",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left typing on his phone while the phone mockup on the right shows the keyboard and the follow-up question about the Alder chair."
+          }
+         },
+         {
+          "s": 33.8,
+          "e": 39.0,
+          "l": "Presenter looks up and talks",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left looking up and speaking while the phone mockup on the right displays the AI's detailed comparison of the three chairs."
+          }
+         },
+         {
+          "s": 39.0,
+          "e": 43.1,
+          "l": "Presenter talks",
+          "m": {
+           "detailed_step_instruction": "Show the full-screen view of the presenter talking and gesturing as he wraps up the first tip."
+          }
+         },
+         {
+          "s": 46.1,
+          "e": 50.0,
+          "l": "Presenter talks",
+          "m": {
+           "detailed_step_instruction": "Show the full-screen view of the presenter talking and gesturing as he introduces the second way to save money."
+          }
+         },
+         {
+          "s": 61.1,
+          "e": 65.3,
+          "l": "Presenter types on phone",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left typing on his phone while the phone mockup on the right shows the keyboard and the typed request to list recurring subscriptions."
+          }
+         },
+         {
+          "s": 65.3,
+          "e": 72.1,
+          "l": "Presenter looks at phone",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left looking at his phone while the phone mockup on the right displays the table of recurring subscriptions and the total monthly cost."
+          }
+         },
+         {
+          "s": 72.1,
+          "e": 77.5,
+          "l": "Presenter types on phone",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left typing on his phone while the phone mockup on the right shows the keyboard and the typed question about canceling the fitness and productivity apps."
+          }
+         },
+         {
+          "s": 77.5,
+          "e": 84.9,
+          "l": "Presenter talks",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left looking up and speaking while the phone mockup on the right displays the AI's answer about the potential annual savings."
+          }
+         },
+         {
+          "s": 90.0,
+          "e": 96.0,
+          "l": "Presenter talks",
+          "m": {
+           "detailed_step_instruction": "Show the full-screen view of the presenter talking and gesturing as he introduces the third way to save money."
+          }
+         },
+         {
+          "s": 96.0,
+          "e": 102.2,
+          "l": "Presenter types on phone",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left typing on his phone while the phone mockup on the right shows the keyboard and the typed request to create a monthly budget."
+          }
+         },
+         {
+          "s": 102.2,
+          "e": 107.5,
+          "l": "Presenter looks at phone",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left looking at his phone while the phone mockup on the right displays the generated monthly budget with income, savings, and spending breakdown."
+          }
+         },
+         {
+          "s": 107.5,
+          "e": 109.4,
+          "l": "Presenter looks up and talks",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left looking up and speaking while the phone mockup on the right displays the spending breakdown and recommendations."
+          }
+         },
+         {
+          "s": 109.4,
+          "e": 116.8,
+          "l": "Presenter talks",
+          "m": {
+           "detailed_step_instruction": "Show the full-screen view of the presenter talking and gesturing as he explains the budget results."
+          }
+         },
+         {
+          "s": 116.8,
+          "e": 120.9,
+          "l": "Presenter types on phone",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left typing on his phone while the phone mockup on the right shows the keyboard and the typed request to find another $50 in the budget."
+          }
+         },
+         {
+          "s": 120.9,
+          "e": 125.0,
+          "l": "Presenter looks at phone",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left looking at his phone while the phone mockup on the right displays the AI's suggested adjustments to the budget."
+          }
+         },
+         {
+          "s": 125.0,
+          "e": 126.6,
+          "l": "Presenter looks up and talks",
+          "m": {
+           "detailed_step_instruction": "Show the split-screen view with the presenter on the left looking up and speaking while the phone mockup on the right displays the updated monthly budget table."
+          }
+         },
+         {
+          "s": 126.6,
+          "e": 133.5,
+          "l": "Presenter talks",
+          "m": {
+           "detailed_step_instruction": "Show the full-screen view of the presenter talking and gesturing as he wraps up the third tip."
+          }
+         },
+         {
+          "s": 138.2,
+          "e": 142.9,
+          "l": "Presenter concludes",
+          "m": {
+           "detailed_step_instruction": "Show the full-screen view of the presenter talking and gesturing as he gives his closing remarks."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "limits": {
+  "galaxea_007": {
+   "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: place the food in the right basket with the right gripper, and place the non food items in the left basket with the left gripper.\nmetadata_fields: []\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}",
+   "clips": [
+    {
+     "id": "galaxea_007",
+     "title": "Dual-arm robot: sorting four items into two baskets",
+     "src": "assets/blog/video-chunker/galaxea_007.mp4",
+     "duration": 35.53,
+     "task": "place the food in the right basket with the right gripper, and place the non food items in the left basket with the left gripper.",
+     "views": [
+      {
+       "name": "",
+       "reasoning": "The user wants me to break down the video into segments based on the actions of picking up and placing objects. I need to identify each distinct action.\n\nLet me analyze the video:\n1. The right arm picks up the orange noodle pack from the green tray.\n2. The right arm places the orange noodle pack into the light brown basket.\n3. The right arm picks up the white mouse from the green tray.\n4. The right arm places the white mouse into the dark brown basket.\n5. The left arm picks up the black tea bag from the green tray.\n6. The left arm places the black tea bag into the dark brown basket.\n7. The left arm picks up the yellow spoon from the green tray.\n8. The left arm places the yellow spoon into the dark brown basket.\n\nLet me check the timestamps carefully.\n\n0.0 - 3.7: right arm reaches for and grasps the orange noodle pack.\n3.7 - 6.0: right arm moves the noodle pack to the light brown basket.\n6.0 - 9.8: right arm reaches for and grasps the white mouse.\n9.8 - 12.5: right arm moves the white mouse to the dark brown basket.\n12.5 - 17.3: left arm reaches for and grasps the black tea bag.\n17.3 - 21.0: left arm moves the black tea bag to the dark brown basket.\n21.0 - 26.6: left arm reaches for and grasps the yellow spoon.\n26.6 - 31.2: left arm moves the yellow spoon to the dark brown basket.\n\nSo the chunks are:\n1. Pick up orange noodle pack (right)\n2. Place orange noodle pack in light brown basket (right)\n3. Pick up white mouse (right)\n4. Place white mouse in dark brown basket (right)\n5. Pick up black tea bag (left)\n6. Place black tea bag in dark brown basket (left)\n7. Pick up yellow spoon (left)\n8. Place yellow spoon in dark brown basket (left)\n\nThis matches the task description: food (noodle pack) goes to right basket, non-food (mouse, tea bag, spoon) go to left basket.\n\nLet me write the JSON.",
+       "tracks": [
+        {
+         "name": "Tempora-1",
+         "kind": "ours",
+         "segs": [
+          {
+           "s": 0.0,
+           "e": 3.7,
+           "l": "Pick up orange noodle pack with the right arm"
+          },
+          {
+           "s": 3.7,
+           "e": 6.0,
+           "l": "Place orange noodle pack in light brown basket with the right arm"
+          },
+          {
+           "s": 6.0,
+           "e": 9.8,
+           "l": "Pick up white mouse with the right arm",
+           "err": "A white whiteboard eraser, not a mouse."
+          },
+          {
+           "s": 9.8,
+           "e": 12.5,
+           "l": "Place white mouse in dark brown basket with the right arm",
+           "err": "A white whiteboard eraser, not a mouse."
+          },
+          {
+           "s": 12.5,
+           "e": 17.3,
+           "l": "Pick up black tea bag with the left arm",
+           "err": "A black cone-shaped tube, not a tea bag."
+          },
+          {
+           "s": 17.3,
+           "e": 21.0,
+           "l": "Place black tea bag in dark brown basket with the left arm",
+           "err": "A black cone-shaped tube, not a tea bag."
+          },
+          {
+           "s": 21.0,
+           "e": 26.6,
+           "l": "Pick up yellow spoon with the left arm"
+          },
+          {
+           "s": 26.6,
+           "e": 31.2,
+           "l": "Place yellow spoon in dark brown basket with the left arm"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "galaxea_041": {
+   "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: pick up the test tube with yellow pigment and the test tube with red pigment by grippers and pour them into the beaker.\nmetadata_fields: []\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}",
+   "clips": [
+    {
+     "id": "galaxea_041",
+     "title": "Dual-arm robot: pouring two pigments",
+     "src": "assets/blog/video-chunker/galaxea_041.mp4",
+     "duration": 27.3,
+     "task": "pick up the test tube with yellow pigment and the test tube with red pigment by grippers and pour them into the beaker.",
+     "views": [
+      {
+       "name": "",
+       "reasoning": "The user wants me to break down the video into segments based on the actions of picking up and placing objects.\n\nLet me analyze the video:\n1. 0.0 - 4.7: The right arm reaches to the test tube rack and picks up the test tube containing red liquid.\n2. 4.7 - 13.6: The right arm carries the red test tube over to the beaker and pours the red liquid into it.\n3. 13.6 - 17.0: The right arm returns to the rack and picks up the test tube containing yellow liquid.\n4. 17.0 - 24.7: The right arm carries the yellow test tube over to the beaker and pours the yellow liquid into it.\n\nSo the chunks are:\n- Pick up the test tube with red pigment: 0.0 - 4.7\n- Pour the red pigment into the beaker: 4.7 - 13.6\n- Pick up the test tube with yellow pigment: 13.6 - 17.0\n- Pour the yellow pigment into the beaker: 17.0 - 24.7\n\nLet me double-check the timestamps against the frames. At 4.7s the arm is holding the red test tube and lifting it. At 13.6s the pouring is complete and the arm is retracting. At 17.0s the arm is holding the yellow test tube. At 24.7s the pouring is complete.\n\nThis looks correct.",
+       "tracks": [
+        {
+         "name": "Tempora-1",
+         "kind": "ours",
+         "segs": [
+          {
+           "s": 0.0,
+           "e": 4.7,
+           "l": "Pick up the test tube with red pigment"
+          },
+          {
+           "s": 4.7,
+           "e": 13.6,
+           "l": "Pour the red pigment into the beaker",
+           "err": "Two steps in one: the pour ends at about 11.2 s, then the arm drops the empty tube into the pink bowl (to 13.5 s)."
+          },
+          {
+           "s": 13.6,
+           "e": 17.0,
+           "l": "Pick up the test tube with yellow pigment"
+          },
+          {
+           "s": 17.0,
+           "e": 24.7,
+           "l": "Pour the yellow pigment into the beaker",
+           "err": "Two steps in one: the pour ends at about 22.8 s, then the arm drops the empty tube into the pink bowl (to 25.0 s)."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "galaxea_011": {
+   "prompt": "Instruction: Separate segments for picking up and for placing each object.\nTask: place the food in the right basket with the right gripper, and place the non food items in the left basket with the left gripper.\nmetadata_fields: []\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}",
+   "clips": [
+    {
+     "id": "galaxea_011",
+     "title": "Dual-arm robot sorting items into two baskets",
+     "src": "assets/blog/video-chunker/galaxea_011.mp4",
+     "duration": 29.17,
+     "task": "place the food in the right basket with the right gripper, and place the non food items in the left basket with the left gripper.",
+     "views": [
+      {
+       "name": "",
+       "reasoning": "The user wants me to break down the video into segments based on the actions performed. I need to identify each pick and place action separately.\n\nLet me trace through the video:\n1. The right arm picks up the bread from the yellow basket and places it into the light brown basket.\n2. The right arm picks up the tomato sauce from the green tray and places it into the light brown basket.\n3. The left arm picks up the blue cup from the green tray and places it into the dark brown basket.\n4. The left arm picks up the black napkin from the green tray and places it into the dark brown basket.\n5. The left arm picks up the white fork from the green tray and places it into the dark brown basket.\n6. The left arm picks up the yellow spoon from the green tray and places it into the dark brown basket.\n\nNow I'll map these to timestamps from the video.\n\nSegment 1: pick up bread - 0.0 to 2.8\nSegment 2: place bread in light brown basket - 2.8 to 5.3\nSegment 3: pick up tomato sauce - 5.3 to 7.1\nSegment 4: place tomato sauce in light brown basket - 7.1 to 9.2\nSegment 5: pick up blue cup - 9.2 to 11.4\nSegment 6: place blue cup in dark brown basket - 11.4 to 13.1\nSegment 7: pick up black napkin - 13.1 to 15.7\nSegment 8: place black napkin in dark brown basket - 15.7 to 17.6\nSegment 9: pick up white fork - 17.6 to 20.3\nSegment 10: place white fork in dark brown basket - 20.3 to 22.2\nSegment 11: pick up yellow spoon - 22.2 to 24.5\nSegment 12: place yellow spoon in dark brown basket - 24.5 to 26.1\n\nThis matches the expected structure. Let me write the JSON.",
+       "tracks": [
+        {
+         "name": "Tempora-1",
+         "kind": "ours",
+         "segs": [
+          {
+           "s": 0.0,
+           "e": 2.8,
+           "l": "Pick up the bread with the right arm"
+          },
+          {
+           "s": 2.8,
+           "e": 5.3,
+           "l": "Place the bread in the light brown basket with the right arm"
+          },
+          {
+           "s": 5.3,
+           "e": 7.1,
+           "l": "Pick up the tomato sauce with the right arm",
+           "err": "A red snack box, not tomato sauce."
+          },
+          {
+           "s": 7.1,
+           "e": 9.2,
+           "l": "Place the tomato sauce in the light brown basket with the right arm",
+           "err": "A red snack box, not tomato sauce."
+          },
+          {
+           "s": 9.2,
+           "e": 11.4,
+           "l": "Pick up the blue cup with the left arm"
+          },
+          {
+           "s": 11.4,
+           "e": 13.1,
+           "l": "Place the blue cup in the dark brown basket with the left arm"
+          },
+          {
+           "s": 13.1,
+           "e": 15.7,
+           "l": "Pick up the black napkin with the left arm"
+          },
+          {
+           "s": 15.7,
+           "e": 17.6,
+           "l": "Place the black napkin in the dark brown basket with the left arm"
+          },
+          {
+           "s": 17.6,
+           "e": 20.3,
+           "l": "Pick up the white fork with the left arm",
+           "err": "A white pen, not a fork."
+          },
+          {
+           "s": 20.3,
+           "e": 22.2,
+           "l": "Place the white fork in the dark brown basket with the left arm",
+           "err": "A white pen, not a fork."
+          },
+          {
+           "s": 22.2,
+           "e": 24.5,
+           "l": "Pick up the yellow spoon with the left arm"
+          },
+          {
+           "s": 24.5,
+           "e": 26.1,
+           "l": "Place the yellow spoon in the dark brown basket with the left arm"
+          }
+         ]
+        },
+        {
+         "name": "Fixed 10 s windows",
+         "kind": "window",
+         "segs": [
+          {
+           "s": 0,
+           "e": 10,
+           "l": "window 1"
+          },
+          {
+           "s": 10,
+           "e": 20,
+           "l": "window 2"
+          },
+          {
+           "s": 20,
+           "e": 29.17,
+           "l": "window 3"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

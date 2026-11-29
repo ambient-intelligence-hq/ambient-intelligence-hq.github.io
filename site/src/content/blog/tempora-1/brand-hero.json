@@ -1,0 +1,30 @@
+{
+  "placeholder": true,
+  "note": "PLACEHOLDER: segments placed by eye from a 1 fps frame scan of video-llm-tests/videos/f1_highlights_vertical_30s.mp4. Replace with real Tempora-1 output (same instruction, metadata_fields [brand, placement]) and set placeholder to false.",
+  "instruction": "Split the video into segments whenever the brand in view changes. Label the brand, and say whether it is on the car, trackside or an on-screen graphic.",
+  "duration": 29.2, 
+  "windows": 3,
+  "segs": [
+    { "s": 0, "e": 2, "brand": "Formula 1", "placement": "graphic" },
+    { "s": 2, "e": 3, "brand": "Red Bull", "placement": "car" },
+    { "s": 3, "e": 4, "brand": "Cognizant", "placement": "car" },
+    { "s": 4, "e": 5, "brand": null, "placement": null },
+    { "s": 5, "e": 6.5, "brand": "crypto.com", "placement": "trackside" },
+    { "s": 6.5, "e": 8, "brand": null, "placement": null },
+    { "s": 8, "e": 9, "brand": "MSC Cruises", "placement": "trackside" },
+    { "s": 9, "e": 10, "brand": null, "placement": null },
+    { "s": 10, "e": 11.5, "brand": "Petronas", "placement": "car" },
+    { "s": 11.5, "e": 13, "brand": null, "placement": null },
+    { "s": 13, "e": 14, "brand": "Pirelli", "placement": "car" },
+    { "s": 14, "e": 15, "brand": "Emirates", "placement": "graphic" },
+    { "s": 15, "e": 17, "brand": null, "placement": null },
+    { "s": 17, "e": 18.2, "brand": "Petronas", "placement": "car" },
+    { "s": 18.2, "e": 20, "brand": null, "placement": null },
+    { "s": 20, "e": 21, "brand": "Pirelli", "placement": "trackside" },
+    { "s": 21, "e": 22, "brand": null, "placement": null },
+    { "s": 22, "e": 23, "brand": "Petronas", "placement": "car" },
+    { "s": 23, "e": 25, "brand": null, "placement": null },
+    { "s": 25, "e": 27, "brand": "ADNOC", "placement": "graphic" },
+    { "s": 27, "e": 29.2, "brand": null, "placement": null }
+  ]
+}

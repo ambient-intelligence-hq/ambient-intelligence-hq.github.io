@@ -1,9 +1,12 @@
 ---
-// Adds the "Set up with your agent" button next to the GitHub icon in the docs
-// header (and in the mobile menu), then renders Starlight's default icons.
+// Adds the "Request a demo" and "Set up with your agent" buttons next to the
+// GitHub icon in the docs header (and in the mobile menu), then renders
+// Starlight's default icons.
 import Default from "@astrojs/starlight/components/SocialIcons.astro";
 import AgentSetupDialog from "./AgentSetupDialog.astro";
+import DemoButton from "./DemoButton.astro";
 ---
 
+<DemoButton />
 <AgentSetupDialog />
 <Default />

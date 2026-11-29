@@ -1,0 +1,254 @@
+---
+/**
+ * A video with its segmentations as timeline tracks under it. The playhead follows the video; click a track to seek,
+ * hover a segment for its label and times. Optional: several clips (tabs), several views per clip (e.g. instructions),
+ * a prompt line, the model's reasoning, and per-segment fields (shown in a card for the segment under the playhead).
+ * Tracks are drawn from real model outputs (see the post's data.json). A segment with `err` is flagged as a mistake:
+ * outlined in its track, repeated alone in a "Mistakes" row, and listed with the reason under the timeline.
+ */
+interface Seg { s: number; e: number; l: string; m?: Record<string, string>; err?: string }
+interface Track { name: string; kind: string; segs: Seg[]; colorBy?: string }
+interface View { name: string; prompt?: string; reasoning?: string; errAll?: string; errGaps?: { s: number; e: number; err: string }[]; tracks: Track[] }
+interface Clip { id: string; title: string; src: string; duration: number; task?: string; views: View[] }
+interface Props {
+  title: string;
+  clips: Clip[];
+  caption?: string;
+  /** Label above the view tabs, e.g. "Instruction". */
+  viewLabel?: string;
+}
+const { title, clips, caption, viewLabel } = Astro.props as Props;
+const base = import.meta.env.BASE_URL;
+const payload = JSON.stringify({ clips, base, viewLabel: viewLabel ?? "" });
+---
+
+<figure class="cp" data-chunk-player={payload}>
+  <figcaption class="cp-title">{title}</figcaption>
+  <div class="cp-clips" role="tablist" aria-label="Clips"></div>
+  <div class="cp-views-wrap"><span class="cp-views-label"></span><div class="cp-views" role="tablist"></div></div>
+  <p class="cp-prompt" hidden></p>
+  <div class="cp-stage">
+    <video class="cp-video" controls muted playsinline preload="metadata"></video>
+    <div class="cp-now" aria-live="polite"></div>
+  </div>
+  <div class="cp-tracks"></div>
+  <div class="cp-errs" hidden></div>
+  <details class="cp-reason" hidden><summary>Read the model's reasoning for this answer (excerpt)</summary><pre></pre></details>
+  {caption && <p class="cp-caption">{caption}</p>}
+</figure>
+
+<script>
+  type Seg = { s: number; e: number; l: string; m?: Record<string, string>; err?: string };
+  type Track = { name: string; kind: string; segs: Seg[]; colorBy?: string };
+  type View = { name: string; prompt?: string; reasoning?: string; errAll?: string; errGaps?: { s: number; e: number; err: string }[]; tracks: Track[] };
+  type Clip = { id: string; title: string; src: string; duration: number; views: View[] };
+  const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+  for (const fig of document.querySelectorAll<HTMLElement>("[data-chunk-player]")) {
+    const { clips, base, viewLabel } = JSON.parse(fig.dataset.chunkPlayer!) as { clips: Clip[]; base: string; viewLabel: string };
+    const video = fig.querySelector<HTMLVideoElement>(".cp-video")!;
+    const tracksEl = fig.querySelector<HTMLElement>(".cp-tracks")!;
+    const nowEl = fig.querySelector<HTMLElement>(".cp-now")!;
+    const clipsEl = fig.querySelector<HTMLElement>(".cp-clips")!;
+    const viewsEl = fig.querySelector<HTMLElement>(".cp-views")!;
+    const promptEl = fig.querySelector<HTMLElement>(".cp-prompt")!;
+    const reason = fig.querySelector<HTMLDetailsElement>(".cp-reason")!;
+    const errsEl = fig.querySelector<HTMLElement>(".cp-errs")!;
+    let ci = 0, vi = 0;
+
+    function tabs(el: HTMLElement, names: string[], cur: number, on: (i: number) => void) {
+      el.innerHTML = "";
+      el.hidden = names.length < 2;
+      names.forEach((n, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "cp-tab"; b.textContent = n; b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", String(i === cur));
+        b.addEventListener("click", () => on(i));
+        el.appendChild(b);
+      });
+    }
+
+    function colorFor(t: Track, seg: Seg, i: number, palette: Map<string, number>) {
+      if (t.colorBy && seg.m) {
+        const v = seg.m[t.colorBy] ?? "";
+        if (!palette.has(v)) palette.set(v, palette.size);
+        return `cp-c${palette.get(v)! % 3}`;
+      }
+      return `cp-k-${t.kind}`;
+    }
+
+    function render() {
+      const clip = clips[ci], view = clip.views[vi], D = clip.duration;
+      tabs(clipsEl, clips.map((c) => c.title), ci, (i) => { ci = i; vi = 0; render(); });
+      tabs(viewsEl, clip.views.map((v) => v.name), vi, (i) => { vi = i; render(); });
+      fig.querySelector<HTMLElement>(".cp-views-label")!.textContent = clip.views.length > 1 ? viewLabel : "";
+      fig.querySelector<HTMLElement>(".cp-views-wrap")!.hidden = clip.views.length < 2;
+      promptEl.hidden = !view.prompt;
+      promptEl.textContent = view.prompt ?? "";
+      reason.hidden = !view.reasoning;
+      reason.querySelector("pre")!.textContent = view.reasoning ?? "";
+      const src = base + clip.src;
+      if (!video.src.endsWith(clip.src)) { video.src = src; }
+      const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => `<span style="left:${f * 100}%">${fmt(f * D)}</span>`).join("");
+      tracksEl.innerHTML = view.tracks.map((t, ti) => {
+        const pal = new Map<string, number>();
+        const segs = t.segs.map((s, i) => {
+          const L = (s.s / D) * 100, W = Math.max(0.3, ((s.e - s.s) / D) * 100);
+          return `<span class="cp-seg ${colorFor(t, s, i, pal)}${s.err ? " cp-is-err" : ""}" style="left:${L}%;width:${W}%" data-ti="${ti}" data-si="${i}" tabindex="-1"><em>${esc(s.l)}</em></span>`;
+        }).join("");
+        return `<div class="cp-row"><span class="cp-name">${esc(t.name)}<small>${t.segs.length} segments</small></span><div class="cp-bar">${segs}</div></div>${ti === 0 ? errRow(view, D) : ""}`;
+      }).join("") + `<div class="cp-row cp-axis"><span class="cp-name"></span><div class="cp-ticks">${ticks}</div></div><div class="cp-head" aria-hidden="true"></div>`;
+      errList(view);
+      update();
+    }
+
+    // Mistakes: consecutive flagged segments with the same reason are one mistake
+    function groups(view: View) {
+      const out: { s: number; e: number; labels: string[]; err: string; gap?: boolean }[] = [];
+      for (const seg of view.tracks[0]?.segs ?? []) {
+        if (!seg.err) continue;
+        const last = out[out.length - 1];
+        if (last && last.err === seg.err && Math.abs(last.e - seg.s) < 0.05) { last.e = seg.e; last.labels.push(seg.l); }
+        else out.push({ s: seg.s, e: seg.e, labels: [seg.l], err: seg.err });
+      }
+      for (const g of view.errGaps ?? []) out.push({ s: g.s, e: g.e, labels: [], err: g.err, gap: true });
+      return out.sort((a, b) => a.s - b.s);
+    }
+
+    function errRow(view: View, D: number) {
+      const g = groups(view);
+      if (!g.length) return "";
+      const segs = g.map((x, i) => {
+        const L = (x.s / D) * 100, W = Math.max(0.3, ((x.e - x.s) / D) * 100);
+        return `<span class="cp-seg cp-k-err${x.gap ? " cp-gap" : ""}" style="left:${L}%;width:${W}%" data-err="${i}" title="${esc(x.err)}"><em>${i + 1}</em></span>`;
+      }).join("");
+      return `<div class="cp-row"><span class="cp-name">Mistakes<small>${g.length} flagged</small></span><div class="cp-bar cp-bar-err">${segs}</div></div>`;
+    }
+
+    function errList(view: View) {
+      const g = groups(view);
+      errsEl.hidden = !g.length && !view.errAll;
+      const all = view.errAll ? `<p class="cp-err-all"><span class="cp-err-n">*</span><span>${esc(view.errAll)}</span></p>` : "";
+      errsEl.innerHTML = all + g.map((x, i) => `<button type="button" class="cp-err-item" data-err="${i}">
+        <span class="cp-err-n">${i + 1}</span>
+        <span class="cp-err-body"><span class="cp-err-time">${fmt(x.s)} to ${fmt(x.e)}</span>
+        <span class="cp-err-said">Model: ${x.gap ? "no segment" : x.labels.map((l) => `“${esc(l)}”`).join(" + ")}</span>
+        <span class="cp-err-why">${esc(x.err)}</span></span></button>`).join("");
+      errsEl.querySelectorAll<HTMLButtonElement>("[data-err]").forEach((b) => b.addEventListener("click", () => {
+        video.currentTime = g[+b.dataset.err!].s + 0.05;
+        update();
+      }));
+    }
+
+    function update() {
+      const clip = clips[ci], view = clip.views[vi], D = clip.duration, t = video.currentTime || 0;
+      const head = tracksEl.querySelector<HTMLElement>(".cp-head");
+      const bar = tracksEl.querySelector<HTMLElement>(".cp-bar");
+      if (head && bar) head.style.left = `${bar.offsetLeft + (Math.min(t, D) / D) * bar.clientWidth}px`;
+      const g = groups(view);
+      const ge = g.findIndex((x) => t >= x.s && t < x.e);
+      fig.querySelectorAll<HTMLElement>("[data-err]").forEach((el) => el.classList.toggle("on", +el.dataset.err! === ge));
+      tracksEl.querySelectorAll<HTMLElement>(".cp-seg[data-ti]").forEach((el) => {
+        const s = view.tracks[+el.dataset.ti!].segs[+el.dataset.si!];
+        el.classList.toggle("on", t >= s.s && t < s.e);
+      });
+      const lines = view.tracks.filter((tr) => tr.kind !== "window").map((tr) => {
+        const s = tr.segs.find((x) => t >= x.s && t < x.e);
+        const meta = s?.m ? Object.entries(s.m).map(([k, v]) => `<span class="cp-meta"><b>${esc(k.replace(/_/g, " "))}</b> ${esc(v)}</span>`).join("") : "";
+        const off = s?.err ? `<span class="cp-now-err">Mistake ${g.findIndex((x) => s.s >= x.s && s.s < x.e) + 1}: ${esc(s.err)}</span>` : "";
+        return `<div class="cp-nowline"><span class="cp-dot cp-k-${tr.kind}"></span><span><b>${esc(tr.name)}</b> ${s ? esc(s.l) + ` <i>${fmt(s.s)} to ${fmt(s.e)}</i>` : "<i>no segment</i>"}${meta}${off}</span></div>`;
+      }).join("");
+      nowEl.innerHTML = `<div class="cp-clock">${fmt(t)}</div>${lines}`;
+    }
+
+    tracksEl.addEventListener("click", (e) => {
+      const bar = (e.target as HTMLElement).closest(".cp-row")?.querySelector<HTMLElement>(".cp-bar, .cp-ticks");
+      if (!bar) return;
+      const r = bar.getBoundingClientRect();
+      const f = Math.min(1, Math.max(0, ((e as MouseEvent).clientX - r.left) / r.width));
+      video.currentTime = f * clips[ci].duration;
+      update();
+    });
+    tracksEl.addEventListener("mouseover", (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>(".cp-seg[data-ti]");
+      if (!el) return;
+      const s = clips[ci].views[vi].tracks[+el.dataset.ti!].segs[+el.dataset.si!];
+      el.title = `${s.l} (${fmt(s.s)} to ${fmt(s.e)})`;
+    });
+    video.addEventListener("timeupdate", update);
+    video.addEventListener("seeked", update);
+    window.addEventListener("resize", update);
+    render();
+  }
+</script>
+
+<style>
+  .cp :global([hidden]) { display: none !important; }
+  .cp { margin: 2em 0; padding: 20px 22px 16px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--panel); }
+  .cp-title { font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: var(--text); margin-bottom: 12px; }
+  .cp-clips, .cp-views { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cp-clips { margin-bottom: 10px; }
+  .cp-views-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .cp-views-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); }
+  :global(.cp-tab) { font: 500 0.8rem/1 var(--font-body); color: var(--text-muted); background: transparent; border: 1px solid var(--hairline); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  :global(.cp-tab[aria-selected="true"]) { background: var(--text); color: var(--panel); border-color: var(--text); }
+  :global(.cp-tab:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .cp-prompt { font-family: var(--font-mono); font-size: 0.76rem !important; line-height: 1.5; color: var(--text-muted) !important; background: var(--panel-2); border-radius: var(--radius-sm); padding: 8px 10px; margin: 0 0 10px !important; white-space: pre-wrap; }
+  .cp-stage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .cp-video { width: 100%; border-radius: 8px; background: var(--ink-panel); aspect-ratio: 16 / 9; object-fit: contain; }
+  .cp-now { font-size: 0.82rem; line-height: 1.4; display: grid; gap: 8px; min-width: 0; }
+  .cp-clock { font-family: var(--font-mono); font-size: 1.1rem; color: var(--text); }
+  :global(.cp-nowline) { display: grid; grid-template-columns: 12px 1fr; gap: 8px; align-items: start; color: var(--text); }
+  :global(.cp-nowline i) { color: var(--text-faint); font-style: normal; font-family: var(--font-mono); font-size: 0.72rem; }
+  :global(.cp-dot) { width: 10px; height: 10px; border-radius: 3px; margin-top: 4px; }
+  :global(.cp-meta) { display: block; font-size: 0.78rem; color: var(--text-muted); }
+  :global(.cp-meta b) { font-weight: 600; color: var(--text); text-transform: capitalize; }
+  .cp-tracks { position: relative; margin-top: 14px; display: grid; gap: 6px; cursor: pointer; }
+  :global(.cp-row) { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; }
+  :global(.cp-name) { font-size: 0.8rem; line-height: 1.2; color: var(--text); }
+  :global(.cp-name small) { display: block; font-size: 0.7rem; color: var(--text-faint); }
+  :global(.cp-bar) { position: relative; height: 30px; background: var(--panel-2); border-radius: 6px; overflow: hidden; }
+  :global(.cp-seg) { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; overflow: hidden; display: flex; align-items: center; padding: 0 6px; box-shadow: inset -2px 0 0 var(--panel); opacity: 0.55; transition: opacity 0.1s; }
+  :global(.cp-seg.on) { opacity: 1; }
+  :global(.cp-seg em) { font-style: normal; font-size: 0.68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+  :global(.cp-k-ours) { background: var(--accent); }
+  :global(.cp-k-gold) { background: #1a110d; }
+  :global(.cp-k-carbon) { background: #3f5f86; }
+  :global(.cp-k-pegasus) { background: #b9a397; }
+  :global(.cp-k-window) { background: repeating-linear-gradient(135deg, #d9c8bd 0 6px, #e8dbd2 6px 12px); }
+  :global(.cp-k-window em) { color: var(--text-muted); }
+  :global(.cp-c0) { background: var(--accent); }
+  :global(.cp-c1) { background: #1a110d; }
+  :global(.cp-c2) { background: #7a5a4c; }
+  :global(.cp-seg.cp-is-err) { box-shadow: inset 0 0 0 2px #b3261e, inset -2px 0 0 var(--panel); }
+  :global(.cp-k-err) { background: #b3261e; justify-content: center; }
+  :global(.cp-k-err.cp-gap) { background: repeating-linear-gradient(135deg, #b3261e 0 5px, #d9665e 5px 10px); }
+  :global(.cp-k-err em) { font-family: var(--font-mono); font-weight: 600; }
+  :global(.cp-now-err) { display: block; margin-top: 3px; font-size: 0.78rem; color: #b3261e; }
+  .cp-errs { margin-top: 12px; display: grid; gap: 6px; }
+  :global(.cp-err-item), :global(.cp-err-all) { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; text-align: left; width: 100%; margin: 0 !important; padding: 8px 10px; border: 1px solid var(--hairline); border-radius: 8px; background: #fff; font: inherit; color: var(--text); cursor: pointer; transition: border-color 0.12s, background 0.12s; }
+  :global(.cp-err-all) { cursor: default; background: var(--panel-2); font-size: 0.8rem !important; line-height: 1.45; }
+  :global(.cp-err-item:hover), :global(.cp-err-item.on) { border-color: #b3261e; background: #fdf3f2; }
+  :global(.cp-err-item:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  :global(.cp-err-n) { width: 22px; height: 22px; border-radius: 999px; background: #b3261e; color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 600 0.7rem/1 var(--font-mono); }
+  :global(.cp-err-body) { display: grid; gap: 2px; min-width: 0; }
+  :global(.cp-err-time) { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint); }
+  :global(.cp-err-said) { font-size: 0.8rem; color: var(--text-muted); }
+  :global(.cp-err-why) { font-size: 0.82rem; line-height: 1.45; color: var(--text); }
+  :global(.cp-axis) { height: 16px; }
+  :global(.cp-ticks) { position: relative; height: 16px; }
+  :global(.cp-ticks span) { position: absolute; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-faint); }
+  :global(.cp-ticks span:first-child) { transform: none; }
+  :global(.cp-ticks span:last-child) { transform: translateX(-100%); }
+  :global(.cp-head) { position: absolute; top: 0; bottom: 18px; width: 2px; background: var(--accent); pointer-events: none; box-shadow: 0 0 0 1px var(--panel); }
+  .cp-reason { margin-top: 12px; font-size: 0.82rem; }
+  .cp-reason summary { cursor: pointer; color: var(--text-muted); }
+  .cp-reason pre { white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.5; color: var(--text-muted); background: var(--panel-2); border-radius: var(--radius-sm); padding: 10px 12px; max-height: 260px; overflow: auto; }
+  .cp-caption { margin: 12px 0 0 !important; font-size: 0.78rem !important; line-height: 1.5; color: var(--text-muted) !important; }
+  @media (max-width: 640px) {
+    .cp-stage { grid-template-columns: 1fr; }
+    :global(.cp-row) { grid-template-columns: 92px 1fr; }
+    :global(.cp-ticks span:nth-child(2)), :global(.cp-ticks span:nth-child(4)) { display: none; }
+  }
+</style>

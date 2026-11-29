@@ -1,0 +1,99 @@
+---
+/**
+ * Grouped bars: one group per data source, one bar per model, a metric toggle. The first series may carry a
+ * [min, max] range over repeated runs, drawn as a whisker. Values are printed above every bar.
+ */
+interface Props {
+  title: string; sub: string; series: string[]; groups: string[];
+  metrics: { id: string; name: string; values: number[][]; range?: [number, number][] }[];
+  caption?: string;
+  colors?: string[];
+}
+const p = Astro.props as Props;
+const COLORS = p.colors ?? ["#ff5a14", "#3f5f86", "#9db4cf", "#c9ae9f"];
+const payload2 = JSON.stringify({ ...p, colors: COLORS });
+---
+
+<figure class="sb" data-source-bars={payload2}>
+  <figcaption><span class="sb-title">{p.title}</span><span class="sb-sub">{p.sub}</span></figcaption>
+  <div class="sb-controls" role="group" aria-label="Metric">
+    {p.metrics.map((m, i) => <button type="button" class="sb-btn" data-metric={m.id} aria-pressed={i === 0 ? "true" : "false"}>{m.name}</button>)}
+  </div>
+  <div class="sb-legend">{p.series.map((s, i) => <span><i style={`background:${COLORS[i]}`} />{s}</span>)}</div>
+  <div class="sb-body"><svg viewBox="0 0 720 340" role="img" aria-label={p.title}></svg></div>
+  {p.caption && <p class="sb-caption">{p.caption}</p>}
+</figure>
+
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  function el(t: string, a: Record<string, string | number>, p?: Element) {
+    const e = document.createElementNS(NS, t);
+    for (const k in a) e.setAttribute(k, String(a[k]));
+    p?.appendChild(e);
+    return e;
+  }
+  for (const fig of document.querySelectorAll<HTMLElement>("[data-source-bars]")) {
+    const P = JSON.parse(fig.dataset.sourceBars!);
+    const COLORS: string[] = P.colors;
+    const svg = fig.querySelector("svg")!;
+    const W = 720, H = 340, m = { l: 44, r: 12, t: 22, b: 44 };
+    let mi = 0;
+    function draw() {
+      svg.innerHTML = "";
+      const M = P.metrics[mi], Y = (v: number) => H - m.b - v * (H - m.t - m.b);
+      for (const v of [0, 0.2, 0.4, 0.6, 0.8, 1]) {
+        el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: v ? "sb-grid" : "sb-ax" }, svg);
+        el("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", class: "sb-tick" }, svg).textContent = v.toFixed(1);
+      }
+      const gw = (W - m.l - m.r) / P.groups.length, n = P.series.length, gap = 4, bw = Math.min(34, (gw - 40 - gap * (n - 1)) / n);
+      P.groups.forEach((g: string, gi: number) => {
+        const gx = m.l + gi * gw + (gw - (n * bw + (n - 1) * gap)) / 2;
+        el("text", { x: m.l + gi * gw + gw / 2, y: H - m.b + 22, "text-anchor": "middle", class: "sb-glab" }, svg).textContent = g;
+        M.values[gi].forEach((v: number, si: number) => {
+          const x = gx + si * (bw + gap), y = Y(v);
+          el("path", { d: `M${x},${Y(0)} L${x},${y + 4} Q${x},${y} ${x + 4},${y} L${x + bw - 4},${y} Q${x + bw},${y} ${x + bw},${y + 4} L${x + bw},${Y(0)} Z`, fill: COLORS[si] }, svg);
+          let top = y;
+          if (si === 0 && M.range) {
+            const [a, b] = M.range[gi], cx = x + bw / 2;
+            el("line", { x1: cx, x2: cx, y1: Y(a), y2: Y(b), class: "sb-whisk" }, svg);
+            [a, b].forEach((r) => el("line", { x1: cx - 5, x2: cx + 5, y1: Y(r), y2: Y(r), class: "sb-whisk" }, svg));
+            top = Math.min(y, Y(b));
+          }
+          const t = el("text", { x: x + bw / 2, y: top - 6, "text-anchor": "middle", class: "sb-val" }, svg);
+          t.textContent = v.toFixed(2);
+          const ttl = el("title", {}, t);
+          ttl.textContent = `${P.series[si]}, ${g}: ${M.name} ${v.toFixed(3)}`;
+        });
+      });
+    }
+    fig.querySelectorAll<HTMLButtonElement>("[data-metric]").forEach((b, i) => b.addEventListener("click", () => {
+      mi = i;
+      fig.querySelectorAll("[data-metric]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      draw();
+    }));
+    draw();
+  }
+</script>
+
+<style>
+  .sb { margin: 2em 0; padding: 20px 22px 16px; border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--panel); display: grid; gap: 10px; }
+  .sb figcaption { display: grid; gap: 4px; }
+  .sb-title { font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: var(--text); }
+  .sb-sub { font-size: 0.82rem; color: var(--text-muted); }
+  .sb-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sb-btn { font: 500 0.8rem/1 var(--font-body); color: var(--text-muted); background: transparent; border: 1px solid var(--hairline); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  .sb-btn[aria-pressed="true"] { background: var(--text); color: var(--panel); border-color: var(--text); }
+  .sb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sb-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--text-muted); }
+  .sb-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sb-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .sb-body { overflow-x: auto; }
+  .sb-body svg { display: block; width: 100%; min-width: 540px; height: auto; }
+  .sb-body :global(.sb-grid) { stroke: var(--hairline); stroke-dasharray: 2 4; }
+  .sb-body :global(.sb-ax) { stroke: var(--hairline); }
+  .sb-body :global(.sb-tick) { fill: var(--text-faint); font: 12px var(--font-body); }
+  .sb-body :global(.sb-glab) { fill: var(--text-muted); font: 500 12px var(--font-body); }
+  .sb-body :global(.sb-val) { fill: var(--text-muted); font: 11.5px var(--font-mono); }
+  .sb-body :global(.sb-whisk) { stroke: var(--text); stroke-width: 1.5; }
+  .sb-caption { margin: 0 !important; font-size: 0.78rem !important; line-height: 1.5; color: var(--text-muted) !important; }
+</style>
