@@ -1,0 +1,587 @@
+---
+/**
+ * Interactive carousel of ChunkPlayer examples, each with its own context paragraph,
+ * structured prompt card with expandable raw prompt & output JSON drawer,
+ * interactive timeline player, and observation/credit note.
+ */
+import ChunkPlayer from "./ChunkPlayer.astro";
+
+interface Seg { s: number; e: number; l: string; m?: Record<string, string> }
+interface Track { name: string; kind: string; segs: Seg[]; colorBy?: string }
+interface View { name: string; prompt?: string; reasoning?: string; tracks: Track[] }
+interface Clip { id: string; title: string; src: string; duration: number; task?: string; views: View[] }
+
+export interface ExampleItem {
+  tab: string;
+  title: string;
+  context: string;
+  prompt: string;
+  clips: Clip[];
+  note?: string;
+  outputJson?: string;
+}
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  items: ExampleItem[];
+  caption?: string;
+}
+
+const { id, eyebrow = "Examples", items, caption } = Astro.props as Props;
+
+function parsePrompt(raw: string) {
+  let instruction = "";
+  let task = "";
+  let fields: string[] = [];
+  let fieldDescs: string[] = [];
+  for (const line of raw.split("\n")) {
+    const t = line.trim();
+    if (t.startsWith("Instruction:")) instruction = t.slice("Instruction:".length).trim();
+    else if (t.startsWith("Task:")) task = t.slice("Task:".length).trim();
+    else if (t.startsWith("metadata_fields:")) {
+      try { fields = JSON.parse(t.slice("metadata_fields:".length).trim()); } catch {}
+    } else if (t.startsWith("metadata_fields_description:")) {
+      try { fieldDescs = JSON.parse(t.slice("metadata_fields_description:".length).trim()); } catch {}
+    }
+  }
+  return {
+    instruction,
+    task,
+    fields: fields.map((name, idx) => ({ name, desc: fieldDescs[idx] ?? "" })),
+  };
+}
+
+function buildOutputJson(item: ExampleItem) {
+  if (item.outputJson) return { text: item.outputJson, count: null as number | null };
+  const segs = item.clips?.[0]?.views?.[0]?.tracks?.[0]?.segs ?? [];
+  const chunks = segs.map((s) => {
+    const obj: Record<string, unknown> = { start: s.s, end: s.e, label: s.l };
+    if (s.m && Object.keys(s.m).length > 0) obj.metadata = s.m;
+    return obj;
+  });
+  return { text: JSON.stringify({ chunks }, null, 2), count: chunks.length };
+}
+
+const prepared = items.map((item) => ({
+  ...item,
+  parsed: parsePrompt(item.prompt),
+  output: buildOutputJson(item),
+}));
+---
+
+<figure class="ec" id={id} data-example-carousel>
+  <div class="ec-card">
+    <div class="ec-bar">
+      <div class="ec-tabs" role="tablist" aria-label={eyebrow}>
+        {prepared.map((item, i) => (
+          <button
+            type="button"
+            class="ec-tab"
+            role="tab"
+            aria-selected={i === 0 ? "true" : "false"}
+            data-ec-tab={i}
+          >
+            <span class="ec-tab-idx">{i + 1}</span>
+            {item.tab}
+          </button>
+        ))}
+      </div>
+      <div class="ec-nav">
+        <span class="ec-count" data-ec-count>1 / {prepared.length}</span>
+        <button type="button" class="ec-arrow" data-ec-prev aria-label="Previous example">&#8249;</button>
+        <button type="button" class="ec-arrow" data-ec-next aria-label="Next example">&#8250;</button>
+      </div>
+    </div>
+
+    <div class="ec-slides">
+      {prepared.map((item, i) => {
+        const hasDescs = item.parsed.fields.some((f) => f.desc);
+        return (
+          <div
+            class="ec-slide"
+            role="tabpanel"
+            data-ec-slide={i}
+            hidden={i !== 0}
+          >
+            <div class="ec-head">
+              <h4 class="ec-title">{item.title}</h4>
+              {item.context && <p class="ec-context">{item.context}</p>}
+            </div>
+
+            <div class="ec-player">
+              <ChunkPlayer title={item.title} clips={item.clips} />
+            </div>
+
+            <div class="ec-prompt-wrap" data-ec-io>
+              <div class="ec-prompt-body">
+                {item.parsed.instruction && (
+                  <div class="ec-section">
+                    <span class="ec-label">Instruction</span>
+                    <p class="ec-instr">“{item.parsed.instruction}”</p>
+                  </div>
+                )}
+
+                {item.parsed.task && (
+                  <div class="ec-section">
+                    <span class="ec-label">Task</span>
+                    <p class="ec-task">{item.parsed.task}</p>
+                  </div>
+                )}
+
+                {item.parsed.fields.length > 0 && (
+                  <div class="ec-section ec-section-meta">
+                    <span class="ec-label">Metadata fields</span>
+                    {hasDescs ? (
+                      <div class="ec-field-table">
+                        {item.parsed.fields.map((f) => (
+                          <div class="ec-field-row">
+                            <code class="ec-chip">{f.name}</code>
+                            <span class="ec-field-desc">{f.desc}</span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div class="ec-chips">
+                        {item.parsed.fields.map((f) => (
+                          <code class="ec-chip">{f.name}</code>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div class="ec-io-footer">
+                <div class="ec-io-toggles">
+                  <button type="button" class="ec-io-btn" data-ec-io-btn="raw" aria-expanded="false">
+                    <span class="ec-chev" aria-hidden="true">&#9656;</span>
+                    Raw prompt
+                  </button>
+                  <button type="button" class="ec-io-btn" data-ec-io-btn="json" aria-expanded="false">
+                    <span class="ec-chev" aria-hidden="true">&#9656;</span>
+                    Output JSON{item.output.count !== null ? ` (${item.output.count} chunks)` : ""}
+                  </button>
+                </div>
+                <button type="button" class="ec-copy" data-ec-copy hidden>Copy</button>
+              </div>
+
+              <div class="ec-io-panel" data-ec-io-panel="raw" hidden>
+                <pre class="ec-code">{item.prompt}</pre>
+              </div>
+
+              <div class="ec-io-panel" data-ec-io-panel="json" hidden>
+                <pre class="ec-code">{item.output.text}</pre>
+              </div>
+            </div>
+
+            {item.note && <p class="ec-note">{item.note}</p>}
+          </div>
+        );
+      })}
+    </div>
+  </div>
+  {caption && <p class="ec-caption">{caption}</p>}
+</figure>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-example-carousel]")) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-ec-tab]")];
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-ec-slide]")];
+    const countEl = root.querySelector<HTMLElement>("[data-ec-count]");
+    const prevBtn = root.querySelector<HTMLButtonElement>("[data-ec-prev]");
+    const nextBtn = root.querySelector<HTMLButtonElement>("[data-ec-next]");
+    const n = slides.length;
+    let cur = 0;
+
+    function show(idx: number) {
+      const next = ((idx % n) + n) % n;
+      if (next === cur) return;
+      slides[cur].querySelectorAll<HTMLVideoElement>("video").forEach((v) => v.pause());
+      tabs[cur].setAttribute("aria-selected", "false");
+      slides[cur].hidden = true;
+      cur = next;
+      tabs[cur].setAttribute("aria-selected", "true");
+      slides[cur].hidden = false;
+      if (countEl) countEl.textContent = `${cur + 1} / ${n}`;
+      requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+    }
+
+    tabs.forEach((btn, i) => {
+      btn.addEventListener("click", () => show(i));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); tabs[cur].focus(); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); tabs[cur].focus(); }
+      });
+    });
+    prevBtn?.addEventListener("click", () => show(cur - 1));
+    nextBtn?.addEventListener("click", () => show(cur + 1));
+
+    // Support anchor links like #demo or #demo-2 to switch tab and scroll into view
+    const rootId = root.id;
+    if (rootId) {
+      const syncFromHash = (scroll: boolean) => {
+        const hash = window.location.hash.slice(1);
+        if (!hash) return;
+        if (hash === rootId) {
+          if (scroll) root.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        const prefix = `${rootId}-`;
+        if (hash.startsWith(prefix)) {
+          const idx = Number.parseInt(hash.slice(prefix.length), 10) - 1;
+          if (Number.isInteger(idx) && idx >= 0 && idx < n) {
+            show(idx);
+            if (scroll) root.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      };
+      syncFromHash(false);
+      window.addEventListener("hashchange", () => syncFromHash(true));
+      document.addEventListener("click", (e) => {
+        const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[href^='#']");
+        const href = a?.getAttribute("href");
+        if (!href) return;
+        const target = href.slice(1);
+        if (target === rootId || target.startsWith(`${rootId}-`)) {
+          if (window.location.hash === href) {
+            e.preventDefault();
+            syncFromHash(true);
+          }
+        }
+      });
+    }
+
+    // Per-slide Raw Prompt / Output JSON expandable drawer + copy
+    for (const box of root.querySelectorAll<HTMLElement>("[data-ec-io]")) {
+      const btns = [...box.querySelectorAll<HTMLButtonElement>("[data-ec-io-btn]")];
+      const panels = [...box.querySelectorAll<HTMLElement>("[data-ec-io-panel]")];
+      const copyBtn = box.querySelector<HTMLButtonElement>("[data-ec-copy]");
+      let openKey: string | null = null;
+
+      function setOpen(key: string | null) {
+        openKey = openKey === key ? null : key;
+        btns.forEach((b) => b.setAttribute("aria-expanded", String(b.dataset.ecIoBtn === openKey)));
+        panels.forEach((p) => { p.hidden = p.dataset.ecIoPanel !== openKey; });
+        if (copyBtn) copyBtn.hidden = !openKey;
+      }
+
+      btns.forEach((b) => b.addEventListener("click", () => setOpen(b.dataset.ecIoBtn ?? null)));
+
+      copyBtn?.addEventListener("click", async () => {
+        const activePanel = panels.find((p) => !p.hidden);
+        const pre = activePanel?.querySelector("pre");
+        if (!pre) return;
+        try {
+          await navigator.clipboard.writeText(pre.textContent ?? "");
+          copyBtn.textContent = "Copied";
+          setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
+        } catch {}
+      });
+    }
+  }
+</script>
+
+<style>
+  .ec :global([hidden]) { display: none !important; }
+  .ec { margin: 2em 0; scroll-margin-top: 84px; }
+  .ec-card {
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .ec-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 12px 18px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .ec-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ec-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 500 0.78rem/1 var(--font-body);
+    color: var(--text-muted);
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .ec-tab:hover {
+    color: var(--text);
+    border-color: var(--text-faint);
+  }
+  .ec-tab[aria-selected="true"] {
+    background: var(--text);
+    color: var(--panel);
+    border-color: var(--text);
+  }
+  .ec-tab:focus-visible,
+  .ec-arrow:focus-visible,
+  .ec-io-btn:focus-visible,
+  .ec-copy:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .ec-tab-idx {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    opacity: 0.65;
+  }
+  .ec-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .ec-count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-right: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ec-arrow {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 1.05rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .ec-arrow:hover {
+    border-color: var(--text);
+  }
+  .ec-slide {
+    padding: 20px 22px 18px;
+  }
+  .ec-head {
+    margin-bottom: 14px;
+  }
+  .ec-title {
+    margin: 0 !important;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .ec-context {
+    margin: 6px 0 0 !important;
+    font-size: 0.88rem !important;
+    line-height: 1.6;
+    color: var(--ink-2, var(--text-muted)) !important;
+  }
+
+  /* Structured prompt card */
+  .ec-prompt-wrap {
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+    margin: 16px 0 0;
+  }
+  .ec-prompt-body {
+    padding: 14px 16px;
+    display: grid;
+    gap: 12px;
+  }
+  .ec-section {
+    display: grid;
+    gap: 4px;
+  }
+  .ec-section-meta {
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+    gap: 7px;
+  }
+  .ec-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .ec-instr {
+    margin: 0 !important;
+    font-size: 0.94rem !important;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text) !important;
+  }
+  .ec-task {
+    margin: 0 !important;
+    font-size: 0.86rem !important;
+    line-height: 1.5;
+    color: var(--ink-2, var(--text-muted)) !important;
+  }
+  .ec-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ec-field-table {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 6px;
+    align-items: baseline;
+  }
+  .ec-field-row {
+    display: contents;
+  }
+  .ec-chip {
+    justify-self: start;
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem !important;
+    line-height: 1.35;
+    padding: 2px 8px !important;
+    border-radius: 6px !important;
+    background: var(--panel-2) !important;
+    border: 1px solid var(--hairline);
+    color: var(--text) !important;
+  }
+  .ec-field-desc {
+    color: var(--text-muted);
+    font-size: 0.81rem;
+    line-height: 1.45;
+  }
+
+  /* Quiet footer bar for Raw prompt / Output JSON drawers */
+  .ec-io-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--panel-2);
+    border-top: 1px solid var(--hairline);
+  }
+  .ec-io-toggles {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .ec-io-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    line-height: 1;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 5px 9px;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .ec-io-btn:hover {
+    color: var(--text);
+    background: rgba(58, 28, 12, 0.05);
+  }
+  .ec-io-btn[aria-expanded="true"] {
+    background: #fff;
+    color: var(--text);
+    border-color: var(--hairline);
+  }
+  .ec-chev {
+    display: inline-block;
+    font-size: 0.68rem;
+    transition: transform 0.14s ease;
+  }
+  .ec-io-btn[aria-expanded="true"] .ec-chev {
+    transform: rotate(90deg);
+  }
+  .ec-copy {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    background: #fff;
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 4px 9px;
+    cursor: pointer;
+    transition: color 0.12s, border-color 0.12s;
+  }
+  .ec-copy:hover {
+    color: var(--text);
+    border-color: var(--text-faint);
+  }
+
+  .ec-io-panel {
+    border-top: 1px solid var(--hairline);
+    background: #fcfaf8;
+  }
+  .ec-code {
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    background: transparent !important;
+    border: 0 !important;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 260px;
+    overflow: auto;
+  }
+
+  /* Flatten the embedded ChunkPlayer so the carousel owns the outer card and title */
+  .ec-player :global(.cp) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .ec-player :global(.cp-title) {
+    display: none;
+  }
+  .ec-note {
+    margin: 14px 0 0 !important;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.79rem !important;
+    line-height: 1.55;
+    color: var(--text-muted) !important;
+  }
+  .ec-caption {
+    margin: 10px 0 0 !important;
+    font-size: 0.8rem !important;
+    line-height: 1.55;
+    color: var(--text-muted) !important;
+  }
+  @media (max-width: 640px) {
+    .ec-bar { padding: 10px 12px; }
+    .ec-slide { padding: 14px 14px 16px; }
+    .ec-tab { font-size: 0.74rem; padding: 6px 10px; }
+    .ec-field-table { grid-template-columns: 1fr; row-gap: 2px; }
+    .ec-field-desc { margin-bottom: 6px; }
+  }
+</style>

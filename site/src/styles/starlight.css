@@ -68,3 +68,7 @@ pre,
   border: 1px solid var(--sl-color-hairline);
   border-radius: 0.75rem;
 }
+
+/* Mobile menu footer: the demo + agent-setup buttons and GitHub don't fit on
+   one row at phone widths, so let them wrap instead of overflowing. */
+.mobile-preferences .social-icons { flex-wrap: wrap; row-gap: 0.75rem; }

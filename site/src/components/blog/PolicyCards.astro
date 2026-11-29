@@ -1,0 +1,102 @@
+---
+/**
+ * The annotation policy, one rule per card: a frame at the moment in question, a model's real segmentation that
+ * breaks the rule ("Wrong"), and the human annotation ("Correct"), with a NOW marker at the frame's time.
+ */
+interface Seg { s: number; e: number; l: string }
+interface Card { title: string; body: string; img: string; now: number; duration: number; wrongName: string; wrong: Seg[]; right: Seg[] }
+interface Props { cards: Card[]; caption?: string }
+const { cards, caption } = Astro.props as Props;
+const base = import.meta.env.BASE_URL;
+const fmt = (t: number) => t.toFixed(1).padStart(4, "0");
+---
+
+<figure class="pc" data-policy-cards>
+  <div class="pc-viewport">
+    {cards.map((c, i) => (
+      <div class="pc-card" data-i={i} hidden={i !== 0}>
+        <img class="pc-img" src={base + c.img} alt={`Frame at ${c.now.toFixed(1)} seconds`} loading="lazy" />
+        <div class="pc-side">
+          <div class="pc-head"><span class="pc-eyebrow">What counts as an event</span><span class="pc-count">{i + 1}/{cards.length}</span></div>
+          <h4 class="pc-rule">{c.title}</h4>
+          <div class="pc-tl">
+            <div class="pc-axis"><span>0</span><span>{fmt(c.duration / 2)}</span><span>{fmt(c.duration)}</span></div>
+            {[["Wrong", c.wrongName, c.wrong], ["Correct", "Human annotation", c.right]].map(([tag, who, segs]) => (
+              <div class="pc-row">
+                <span class={tag === "Wrong" ? "pc-tag pc-bad" : "pc-tag pc-good"}>{tag}<small>{who as string}</small></span>
+                <div class="pc-bar">
+                  {(segs as Seg[]).map((s) => (
+                    <span class={tag === "Wrong" ? "pc-seg pc-seg-bad" : "pc-seg"} style={`left:${(s.s / c.duration) * 100}%;width:${((s.e - s.s) / c.duration) * 100}%`} title={`${s.l} (${s.s.toFixed(1)} to ${s.e.toFixed(1)} s)`}>
+                      <em>{s.l}</em>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <span class="pc-now" style={`left:calc(108px + (100% - 120px) * ${(c.now / c.duration).toFixed(4)})`}><b>NOW {c.now.toFixed(1)} s</b></span>
+          </div>
+          <p class="pc-body">{c.body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="pc-nav">
+    <div class="pc-dots">{cards.map((_, i) => <span class={i === 0 ? "on" : ""} />)}</div>
+    <div class="pc-btns">
+      <button type="button" class="pc-btn" data-dir="-1" aria-label="Previous rule">‹</button>
+      <button type="button" class="pc-btn" data-dir="1" aria-label="Next rule">›</button>
+    </div>
+  </div>
+  {caption && <p class="pc-caption">{caption}</p>}
+</figure>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>("[data-policy-cards]")) {
+    const cards = [...fig.querySelectorAll<HTMLElement>(".pc-card")];
+    const dots = [...fig.querySelectorAll<HTMLElement>(".pc-dots span")];
+    let i = 0;
+    const show = (n: number) => {
+      i = (n + cards.length) % cards.length;
+      cards.forEach((c, k) => (c.hidden = k !== i));
+      dots.forEach((d, k) => d.classList.toggle("on", k === i));
+    };
+    fig.querySelectorAll<HTMLButtonElement>(".pc-btn").forEach((b) => b.addEventListener("click", () => show(i + Number(b.dataset.dir))));
+  }
+</script>
+
+<style>
+  .pc :global([hidden]) { display: none !important; }
+  .pc { margin: 2em 0; border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+  .pc-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .pc-img { width: 100%; height: 100%; object-fit: cover; min-height: 260px; background: var(--ink-panel); }
+  .pc-side { padding: 22px 22px 8px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .pc-head { display: flex; justify-content: space-between; }
+  .pc-eyebrow, .pc-count { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); }
+  .pc-rule { font-family: var(--font-display); font-size: 1.35rem !important; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin: 0 !important; color: var(--text); }
+  .pc-tl { position: relative; background: var(--panel-2); border-radius: var(--radius-sm); padding: 10px 12px 12px; display: grid; gap: 6px; }
+  .pc-axis { display: flex; justify-content: space-between; margin-left: 96px; font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-faint); }
+  .pc-row { display: grid; grid-template-columns: 86px 1fr; gap: 10px; align-items: center; }
+  .pc-tag { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .pc-tag small { display: block; font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: 0.68rem; color: var(--text-faint); }
+  .pc-bad { color: #b4321a; } .pc-good { color: #2f6b45; }
+  .pc-bar { position: relative; height: 34px; background: var(--panel); border-radius: 6px; overflow: hidden; }
+  .pc-seg { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: #dfe9e2; box-shadow: inset -2px 0 0 var(--panel); display: flex; align-items: center; padding: 0 6px; overflow: hidden; }
+  .pc-seg-bad { background: #f6dcd3; }
+  .pc-seg em { font-style: normal; font-size: 0.68rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pc-now { position: absolute; top: 24px; bottom: 6px; width: 2px; background: var(--text); }
+  .pc-now b { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font: 500 0.62rem/1 var(--font-mono); background: var(--text); color: var(--panel); padding: 3px 5px; border-radius: 3px; white-space: nowrap; }
+  .pc-body { font-size: 0.9rem !important; line-height: 1.55; color: var(--text-muted) !important; margin: 0 !important; }
+  .pc-nav { display: flex; justify-content: space-between; align-items: center; padding: 0 22px 16px; margin-left: 47.6%; }
+  .pc-dots { display: flex; gap: 6px; }
+  .pc-dots span { width: 28px; height: 5px; border-radius: 3px; background: var(--hairline); }
+  .pc-dots span.on { background: #4a7a6f; }
+  .pc-btns { display: flex; gap: 8px; }
+  .pc-btn { width: 40px; height: 40px; border: 1px solid var(--hairline); background: var(--panel); border-radius: 6px; font-size: 1.2rem; cursor: pointer; color: var(--text); }
+  .pc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pc-caption { margin: 0 !important; padding: 10px 22px 14px; border-top: 1px solid var(--hairline-2); font-size: 0.78rem !important; color: var(--text-muted) !important; }
+  @media (max-width: 720px) {
+    .pc-card { grid-template-columns: 1fr; }
+    .pc-img { min-height: 0; aspect-ratio: 16 / 9; }
+    .pc-nav { margin-left: 0; padding-top: 4px; }
+  }
+</style>

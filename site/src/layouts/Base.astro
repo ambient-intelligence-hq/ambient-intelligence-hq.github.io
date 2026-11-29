@@ -1,5 +1,6 @@
 ---
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
+import { DEMO_URL as demoUrl } from "../data/demo";
 
 export interface Props {
   title: string;
@@ -68,6 +69,10 @@ const brandMark = `${base}assets/img/ambient-mark.svg`;
             <span class="nav-gh-label">GitHub</span>
           </a>
         </nav>
+        <!-- Opens Calendly as a popup (public/assets/js/demo.js); the href is the no-JS fallback. -->
+        <a class="btn btn-accent nav-cta" href={demoUrl} target="_blank" rel="noopener" data-calendly>
+          <span class="nav-cta-long">Request a demo</span><span class="nav-cta-short">Book a demo</span>
+        </a>
         <button class="nav-toggle" id="navToggle" aria-label="Menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             ><path d="M3 6h18M3 12h18M3 18h18"></path></svg
@@ -127,6 +132,7 @@ const brandMark = `${base}assets/img/ambient-mark.svg`;
     </footer>
 
     <script is:inline src={`${base}assets/js/main.js`}></script>
+    <script is:inline src={`${base}assets/js/demo.js`}></script>
     <slot name="scripts" />
   </body>
 </html>

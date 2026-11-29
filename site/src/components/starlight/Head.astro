@@ -1,8 +1,12 @@
 ---
-// Adds Google Analytics to the docs <head>, then renders Starlight's default head.
+// Adds Google Analytics and the "Request a demo" popup script to the docs
+// <head>, then renders Starlight's default head.
 import Default from "@astrojs/starlight/components/Head.astro";
 import GoogleAnalytics from "../GoogleAnalytics.astro";
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <Default />
 <GoogleAnalytics />
+<script is:inline defer src={`${base}assets/js/demo.js`}></script>

@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import { Image, getImage } from "astro:assets";
 import { render } from "astro:content";
 import { getPosts, readingTime, formatDate, type Post } from "../../lib/blog";
+import "../../styles/report.css";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -26,6 +27,18 @@ const poster = post.data.cover && post.data.coverVideo
 ---
 
 <Base title={`${post.data.title} — Ambient Blog`} description={post.data.description} active="blog" image={ogImage}>
+  {post.data.format === "report" ? (
+  <div class="wrap">
+    <article class="report prose">
+      <header class="report-head">
+        <a class="report-back" href={`${base}blog/`}>‹ All posts</a>
+        <h1 class="report-title">{post.data.title}</h1>
+        <p class="report-chip">{formatDate(post.data.date)}<span>{post.data.tag}</span>{minutes && <span>{minutes}</span>}</p>
+      </header>
+      <Content />
+    </article>
+  </div>
+  ) : (
   <div class="wrap">
     <article class="article prose">
       <div style="padding-top:56px">
@@ -58,4 +71,5 @@ const poster = post.data.cover && post.data.coverVideo
       <Content />
     </article>
   </div>
+  )}
 </Base>

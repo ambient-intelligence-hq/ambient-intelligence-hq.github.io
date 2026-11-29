@@ -1,0 +1,311 @@
+---
+/**
+ * One-glance Tempora-1 pipeline: video + instruction → cuts → JSON events → downstream use.
+ */
+interface Props {
+  caption?: string;
+}
+const {
+  caption = "You define what counts as an event in plain language; Tempora-1 returns the matching timeline as JSON.",
+} = Astro.props as Props;
+---
+
+<figure class="wf">
+  <div class="wf-board">
+    <div class="wf-stage">
+      <span class="wf-label">Input</span>
+      <div class="wf-inputs">
+        <div class="wf-box wf-ink">
+          <span class="wf-kicker">Video</span>
+          <strong>Any continuous clip</strong>
+          <p>Social media video, industrial footage, robot episode, wearable footage</p>
+        </div>
+        <span class="wf-join" aria-hidden="true">+</span>
+        <div class="wf-box wf-ink">
+          <span class="wf-kicker">Instruction</span>
+          <strong>What should count as a segment</strong>
+          <p class="wf-quote">“Segement the video into finer sections of each action”</p>
+          <p class="wf-meta">Optional: metadata fields to extract per segment</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-flow" aria-hidden="true"><span></span></div>
+
+    <div class="wf-stage">
+      <span class="wf-label">Model</span>
+      <div class="wf-box wf-core">
+        <div class="wf-core-top">
+          <strong>Tempora-1</strong>
+          <span class="wf-badge">27B · open</span>
+        </div>
+        <p>Finds where each requested event starts and ends, then labels it — using your instruction as the segmentation policy.</p>
+      </div>
+    </div>
+
+    <div class="wf-flow" aria-hidden="true"><span></span></div>
+
+    <div class="wf-stage">
+      <span class="wf-label">Output</span>
+      <div class="wf-box wf-out">
+        <span class="wf-kicker">Timestamped JSON events</span>
+        <ol class="wf-rows" aria-label="Example segments">
+          <li><time>0.0 – 2.8 s</time><span>Pick up the bread with the right arm</span></li>
+          <li><time>2.8 – 5.3 s</time><span>Place the bread in the light brown basket</span></li>
+          <li><time>5.3 – 8.1 s</time><span>Pick up the lemon with the left arm</span></li>
+        </ol>
+        <p class="wf-meta">Plus any custom fields you asked for (object, destination, speaker, …)</p>
+      </div>
+    </div>
+
+    <div class="wf-flow" aria-hidden="true"><span></span></div>
+
+    <div class="wf-stage">
+      <span class="wf-label">Use</span>
+      <ul class="wf-uses">
+        <li>
+          <strong>Retrieval</strong>
+          <span>Index complete events, not fixed windows</span>
+        </li>
+        <li>
+          <strong>Agents</strong>
+          <span>Jump to the seconds that matter</span>
+        </li>
+        <li>
+          <strong>Robotics</strong>
+          <span>Subtask cuts for training &amp; reward</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  {caption && <p class="wf-caption">{caption}</p>}
+</figure>
+
+<style>
+  .wf { margin: 0; }
+  .wf-board {
+    display: grid;
+    gap: 0;
+    padding: 22px 22px 24px;
+    background:
+      radial-gradient(120% 80% at 50% 0%, #fff8f3 0%, transparent 55%),
+      #f7f4f1;
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+  }
+  .wf-stage {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .wf-label {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    padding-top: 16px;
+  }
+  .wf-inputs {
+    display: grid;
+    grid-template-columns: 1fr auto 1.35fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .wf-join {
+    align-self: center;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .wf-box {
+    border-radius: 12px;
+    padding: 14px 16px 15px;
+  }
+  .wf-kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .wf-ink {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--hairline);
+  }
+  .wf-ink .wf-kicker { color: var(--accent); }
+  .wf-ink strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    color: var(--text);
+  }
+  .wf-ink p {
+    margin: 6px 0 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .wf-quote {
+    margin-top: 8px !important;
+    padding: 8px 10px;
+    border-left: 2px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--text) !important;
+    font-size: 0.82rem !important;
+    line-height: 1.4 !important;
+  }
+  .wf-meta {
+    margin: 8px 0 0 !important;
+    font-size: 0.75rem !important;
+    line-height: 1.4 !important;
+    color: var(--text-muted) !important;
+  }
+
+  .wf-core {
+    background: #fff;
+    color: var(--text);
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 0 0 4px rgba(255, 90, 20, 0.1);
+  }
+  .wf-core-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .wf-core strong {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .wf-badge {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(255, 90, 20, 0.35);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .wf-core p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 54ch;
+  }
+
+  .wf-out {
+    background: #fff;
+    border: 1px solid var(--hairline);
+  }
+  .wf-out .wf-kicker { color: var(--accent); }
+  .wf-rows {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .wf-rows li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 8px 10px;
+    background: #faf7f4;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .wf-rows time {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 550;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
+
+  .wf-uses {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .wf-uses li {
+    background: #fff;
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 12px 13px;
+    display: grid;
+    gap: 4px;
+  }
+  .wf-uses strong {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .wf-uses span {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+
+  .wf-flow {
+    display: flex;
+    justify-content: center;
+    margin-left: 64px;
+    height: 22px;
+  }
+  .wf-flow span {
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(255, 90, 20, 0.25), var(--accent));
+    position: relative;
+  }
+  .wf-flow span::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--accent);
+  }
+
+  .wf-caption { margin: 12px 0 0 !important; }
+
+  @media (max-width: 720px) {
+    .wf-board { padding: 16px 14px 18px; }
+    .wf-stage { grid-template-columns: 1fr; gap: 8px; }
+    .wf-label { padding-top: 0; }
+    .wf-inputs { grid-template-columns: 1fr; gap: 8px; }
+    .wf-join { justify-self: center; transform: rotate(90deg); }
+    .wf-flow { margin-left: 0; }
+    .wf-rows li { grid-template-columns: 1fr; gap: 2px; }
+    .wf-uses { grid-template-columns: 1fr; }
+  }
+</style>

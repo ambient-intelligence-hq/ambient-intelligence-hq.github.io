@@ -30,6 +30,9 @@ const blog = defineCollection({
       coverVideo: z.string().optional(),
       // Computed automatically; set this only to override the estimate.
       readingTime: z.string().optional(),
+      // format "report": research-report layout (centered header, narrow reading column, numbered figures).
+      // Set it in the post's frontmatter; other posts keep the default layout.
+      format: z.enum(["default", "report"]).default("default"),
       draft: z.boolean().default(false),
     }),
 });

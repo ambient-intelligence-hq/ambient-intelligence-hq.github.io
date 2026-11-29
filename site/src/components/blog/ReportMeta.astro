@@ -1,0 +1,17 @@
+---
+/** A row of small labelled facts under a report hero (model, benchmark, date, author). */
+interface Props { items: { label: string; value: string }[] }
+const { items } = Astro.props as Props;
+---
+
+<dl class="rm report-wide">
+  {items.map((i) => (
+    <div><dt>{i.label}</dt><dd>{i.value}</dd></div>
+  ))}
+</dl>
+
+<style>
+  .rm { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; padding: 14px 0 16px; border-bottom: 1px solid var(--hairline); margin-top: 1.4em !important; }
+  .rm dt { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); }
+  .rm dd { margin: 4px 0 0; font-size: 0.86rem; line-height: 1.4; color: var(--text); }
+</style>
