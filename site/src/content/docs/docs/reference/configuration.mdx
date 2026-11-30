@@ -310,12 +310,13 @@ Default sampling budgets per step are `context` 500 frames at 1 fps, `focus_clip
 
 ## Speech-to-text
 
-Clips and frames carry no sound. Install the `asr` extra (`uv sync --extra asr`) to give the agent a `transcribe` tool: Whisper runs on the engine's CPU and returns a window's speech as timed lines. The model downloads on first use.
+Clips and frames carry no sound. The Docker image includes the `asr` extra; from source, install it (`uv sync --extra asr`). It gives the agent a `transcribe` tool: Whisper runs on the engine's CPU and returns a window's speech as timed lines. The model downloads on first use.
 
 | Variable | Default | Required | Description |
 |---|---|---|---|
 | `ENABLE_TRANSCRIBE_TOOL` | `true` | No | Register `transcribe` when the `asr` extra is installed. |
 | `ASR_MODEL` | `small` | No | Whisper model. `large-v3` is more accurate and several times slower. |
+| `ASR_MODEL_DIR` | none (Hugging Face cache; image: `/data/models`) | No | Where the model is stored. The image keeps it on the `/data` volume so it downloads only once. |
 
 ## Fast mode
 
