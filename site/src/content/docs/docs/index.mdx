@@ -15,9 +15,10 @@ Ambient doesn't flatten a video into one transcript and hope the answer is in it
 
 1. **Search.** `search_clip` scans a stretch of the video for the moments that matter.
 2. **Focus.** `focus_clip` looks closely at a short window. If the agent model can see video itself, it watches the clip directly with `self_focus_clip`.
-3. **Grab frames.** On image-capable models, `grab_frames` pulls exact frames, and `draw_bounding_box` / `draw_point` mark what's in them.
-4. **Verify.** The agent checks what it found against the footage before committing.
-5. **Answer with citations.** The final answer cites timestamps such as `12:05` or ranges such as `12:05::18:20`.
+3. **Grab frames.** On image-capable models, `grab_frames` pulls exact frames, each with its time printed on it, and `draw_bounding_box` / `draw_point` mark what's in them.
+4. **Listen.** With the `asr` extra installed, `transcribe` turns a window's speech into timed lines.
+5. **Verify.** The agent checks what it found against the footage before committing.
+6. **Answer with citations.** The final answer cites timestamps such as `12:05` or ranges such as `12:05::18:20`.
 
 The toolset adapts to the model you pick. Text-only models get `annotate_frames` instead of the image tools, and an optional `bash` tool lets the agent run ffmpeg and other shell commands.
 
