@@ -136,7 +136,7 @@
 /* ==========================================================================
    Self-host / quickstart
    ========================================================================== */
-.run-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+.run-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
 .run-grid .sec-head { margin-bottom: 0; }
 .run-grid .specs { margin-top: 32px; }
 .run-grid .specs > div:last-child { border-bottom: 1px solid var(--line); }

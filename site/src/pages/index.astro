@@ -313,16 +313,16 @@ const v = (name: string) => `${base}assets/video/${name}`;
           </dl>
         </div>
         <div class="run-code">
-          <div class="code">
+          <div class="code primary">
             <div class="code-head"><span class="file">install</span></div>
             <pre><span class="cc"># install Ambient + Studio (safe to re-run)</span>
-curl -fsSL {installUrl} | bash
+<span class="cmd">curl -fsSL {installUrl} | bash</span>
 
 <span class="cc"># the installer opens Studio; add a video, then ask:</span>
 <span class="cp">&gt;</span> Investigate the incident and share a report with evidence</pre>
           </div>
           <p class="note">Or let your coding agent set it up. Paste this into Claude Code, Codex, or Cursor:</p>
-          <div class="code">
+          <div class="code primary">
             <div class="code-head"><span class="file">paste into your coding agent</span></div>
             <pre>{AGENT_SETUP_PROMPT}</pre>
           </div>
