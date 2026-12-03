@@ -100,7 +100,7 @@
 .pane-head .label.out { color: var(--accent-2); }
 .pane-body { flex: 1; display: grid; place-items: center; padding: 12px; min-height: 0; }
 .pane-body video, .pane-body img { width: 100%; height: auto; border-radius: 2px; }
-.pane-body.full { padding: 0; background: #000; }
+.pane-body.full { padding: 0; background: var(--bg); }
 .pane-body.full video { width: auto; max-width: 100%; max-height: min(62vh, 560px); aspect-ratio: 16 / 9; }
 /* 9:16 output: cap the height so it sits beside the 16:9 input */
 .pane-body .tall { width: auto; max-height: 360px; aspect-ratio: 428 / 760; }
