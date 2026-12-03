@@ -23,13 +23,13 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
         </a>
       </nav>
 
-      <header className="mb-10 flex flex-col items-center gap-4 text-center">
-        <AmbientMark className="size-11 rounded-xl" />
+      <header className="mb-10 flex flex-col gap-4">
         <div>
-          <h1 className="font-display font-extrabold text-3xl sm:text-4xl">
+          <span className="label">Replays</span>
+          <h1 className="mt-3 font-display text-4xl sm:text-5xl">
             Watch Ambient work
           </h1>
-          <p className="mt-2 max-w-xl text-muted-foreground text-sm leading-relaxed">
+          <p className="mt-3 max-w-xl text-muted-foreground text-sm leading-relaxed">
             Real sessions, replayed. The video agent reasons over footage and turns
             it into reports, documentation, reels, datasets and more — step by step,
             with grounded citations. No sign-in, nothing to run.

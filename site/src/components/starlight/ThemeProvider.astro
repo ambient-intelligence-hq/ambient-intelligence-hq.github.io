@@ -1,14 +1,19 @@
 ---
-// Docs open in light mode for first-time visitors. Starlight's default would
-// follow the OS. The theme picker still offers Light, Dark and System:
-// Starlight stores "light"/"dark", or "" for System, so a missing key means
-// the visitor has never chosen and is safe to default.
+// Docs follow the reader's OS theme by default (Starlight's own behaviour);
+// the theme picker still offers Light, Dark and System.
+//
+// One-time migration: the old docs forced "light" into storage for every
+// first-time visitor, so a stored "light" from before the redesign is cleared
+// back to System ("") once. A choice made after this point is kept.
 import Default from "@astrojs/starlight/components/ThemeProvider.astro";
 ---
 
 <script is:inline>
   try {
-    if (localStorage.getItem("starlight-theme") === null) localStorage.setItem("starlight-theme", "light");
+    if (localStorage.getItem("ambient-docs-theme-v2") === null) {
+      if (localStorage.getItem("starlight-theme") === "light") localStorage.setItem("starlight-theme", "");
+      localStorage.setItem("ambient-docs-theme-v2", "1");
+    }
   } catch {}
 </script>
 <Default />

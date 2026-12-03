@@ -55,7 +55,7 @@ export default defineConfig({
           promote: ["docs/quickstart*", "docs/sdk/quickstart*"],
         }),
       ],
-      // Default to light mode; see the component for how System/Dark still work.
+      // Theme follows the OS by default; see the component for the one-time migration.
       components: {
         ThemeProvider: "./src/components/starlight/ThemeProvider.astro",
         // Adds the "Set up with your agent" button and modal to the header.
@@ -70,7 +70,7 @@ export default defineConfig({
           tag: "link",
           attrs: {
             rel: "stylesheet",
-            href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap",
+            href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap",
           },
         },
       ],

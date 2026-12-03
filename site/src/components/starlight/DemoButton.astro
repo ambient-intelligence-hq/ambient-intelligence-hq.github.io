@@ -1,6 +1,6 @@
 ---
 // "Request a demo" in the docs header, next to "Set up with your agent".
-// Outlined so the agent-setup pill stays the main action on docs pages.
+// Outlined so the agent-setup button stays the main action on docs pages.
 // public/assets/js/demo.js (loaded by Head.astro) opens it as a Calendly popup;
 // the href is the no-JS fallback.
 import { DEMO_URL } from "../../data/demo";
@@ -12,17 +12,19 @@ import { DEMO_URL } from "../../data/demo";
   .demo {
     display: inline-flex;
     align-items: center;
-    padding: calc(0.4rem - 1px) 0.85rem;
-    border: 1px solid var(--sl-color-accent);
-    border-radius: 999px;
-    color: var(--sl-color-accent);
-    font-size: var(--sl-text-sm);
-    font-weight: 600;
+    height: 30px;
+    padding: 0 11px;
+    border: 1px solid var(--sl-color-hairline-shade);
+    border-radius: 6px;
+    color: var(--sl-color-gray-2);
+    font-size: 0.8rem;
+    font-weight: 500;
     white-space: nowrap;
     text-decoration: none;
+    transition: color 0.15s, border-color 0.15s;
   }
   .demo:hover {
-    background: var(--sl-color-accent-low);
-    color: var(--sl-color-accent-high);
+    color: var(--sl-color-white);
+    border-color: var(--sl-color-gray-4);
   }
 </style>

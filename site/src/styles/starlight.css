@@ -1,62 +1,159 @@
-/* Ambient brand theme for Starlight. Tokens mirror public/assets/css/styles.css. */
+/* Ambient theme for Starlight (the docs). Mirrors the site's design system
+   (public/assets/css/site.css): neutral near-black / off-white, hairlines,
+   Geist + Geist Mono, one orange accent. Dark and light both supported;
+   the default follows the reader's OS (see starlight/ThemeProvider.astro). */
 
 :root {
-  --sl-font: "Inter", system-ui, -apple-system, sans-serif;
-  --sl-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sl-font: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --sl-font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Dark theme: warm ink panels from the marketing site */
-  --sl-color-accent-low: #3a1a0a;
+  /* Dark */
+  --sl-color-accent-low: #2a1206;
   --sl-color-accent: #ff5a14;
-  --sl-color-accent-high: #ffc7ad;
-  --sl-color-white: #fbeee6;
-  --sl-color-gray-1: #f1ddd2;
-  --sl-color-gray-2: #d2bcb0;
-  --sl-color-gray-3: #a08a7f;
-  --sl-color-gray-4: #6b5850;
-  --sl-color-gray-5: #3d2a21;
-  --sl-color-gray-6: #2a170e;
-  --sl-color-black: #1c100b;
+  --sl-color-accent-high: #ffb894;
+  --sl-color-white: #ededed;
+  --sl-color-gray-1: #d4d4d4;
+  --sl-color-gray-2: #b4b4b4;
+  --sl-color-gray-3: #8a8a8a;
+  --sl-color-gray-4: #5c5c5c;
+  --sl-color-gray-5: #262626;
+  --sl-color-gray-6: #141414;
+  --sl-color-black: #0a0a0a;
+
+  /* Flat chrome: header and sidebar share the page background, split by hairlines */
+  --sl-color-bg-nav: rgba(10, 10, 10, 0.82);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+  --sl-color-hairline: rgba(255, 255, 255, 0.08);
+  --sl-color-hairline-light: rgba(255, 255, 255, 0.05);
+  --sl-color-hairline-shade: rgba(255, 255, 255, 0.08);
+  --sl-color-bg-inline-code: #1c1c1c;
+
+  /* Primary button: inverts with the theme (same as the site's .btn-light) */
+  --amb-btn-bg: #f2f2f2;
+  --amb-btn-bg-hover: #ffffff;
+  --amb-btn-fg: #0a0a0a;
 }
 
-/* Light theme: cream background, ink text, Ambient orange */
 :root[data-theme="light"] {
   --sl-color-accent-low: #ffe5d8;
   --sl-color-accent: #d9480b;
   --sl-color-accent-high: #8a2c05;
-  --sl-color-white: #1a110d;
-  --sl-color-gray-1: #2a1d17;
-  --sl-color-gray-2: #45342c;
-  --sl-color-gray-3: #6b5850;
-  --sl-color-gray-4: #9a877e;
-  --sl-color-gray-5: #d9c8be;
-  --sl-color-gray-6: #f8ece4;
-  --sl-color-gray-7: #fbf1ea;
-  --sl-color-black: #fdf6f1;
+  --sl-color-white: #0a0a0a;
+  --sl-color-gray-1: #1f1f1f;
+  --sl-color-gray-2: #3a3a3a;
+  --sl-color-gray-3: #6b6b6b;
+  --sl-color-gray-4: #9a9a9a;
+  --sl-color-gray-5: #dcdcda;
+  --sl-color-gray-6: #f2f2f0;
+  --sl-color-gray-7: #f7f7f5;
+  --sl-color-black: #fbfbfa;
+
+  --sl-color-bg-nav: rgba(251, 251, 250, 0.85);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+  --sl-color-hairline: rgba(0, 0, 0, 0.09);
+  --sl-color-hairline-light: rgba(0, 0, 0, 0.05);
+  --sl-color-hairline-shade: rgba(0, 0, 0, 0.09);
+  --sl-color-bg-inline-code: #ececea;
+
+  --amb-btn-bg: #0a0a0a;
+  --amb-btn-bg-hover: #262626;
+  --amb-btn-fg: #fafafa;
 }
 
-h1,
-h2,
-h3,
+/* ----- Header ----------------------------------------------------------- */
+.header {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
 .site-title {
-  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
-  letter-spacing: -0.01em;
+  font-family: var(--sl-font);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  color: var(--sl-color-white);
 }
+.site-title img { width: 20px; height: 20px; }
 
-.site-title img {
+/* Search box: flat, hairline */
+site-search button[data-open-modal] {
   border-radius: 6px;
+  border-color: var(--sl-color-hairline-shade);
+  background: transparent;
 }
 
-/* JetBrains Mono ligatures turn `>=` into `≥`; keep commands literal. */
+/* ----- Type ------------------------------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: var(--sl-font);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.content-panel h1, h1#_top {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.sl-markdown-content h2 { letter-spacing: -0.03em; }
+
+/* Sidebar group headings and the "On this page" title: small mono caps,
+   like the site's section labels */
+.sidebar-content .group-label .large,
+.sidebar-content summary .large,
+starlight-toc h2,
+mobile-starlight-toc .toggle {
+  font-family: var(--sl-font-mono);
+  font-weight: 400;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+}
+.sidebar-content a { border-radius: 4px; }
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover {
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-white);
+  font-weight: 500;
+  box-shadow: inset 2px 0 0 var(--sl-color-accent);
+}
+:root[data-theme="light"] .sidebar-content a[aria-current="page"] { background: var(--sl-color-gray-6); }
+
+/* Links in prose: neutral text, orange underline (as on the blog) */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--sl-color-white);
+  text-decoration-color: color-mix(in srgb, var(--sl-color-accent) 60%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover { text-decoration-color: var(--sl-color-accent); }
+
+/* Inline code: small hairline pill */
+.sl-markdown-content :not(pre) > code {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+  padding: 0.08em 0.36em;
+}
+
+/* Asides, cards, tabs: square corners and hairlines */
+.starlight-aside { border-radius: 6px; }
+.sl-markdown-content .card,
+.sl-link-card { border-radius: 6px; border-color: var(--sl-color-hairline-shade); }
+
+/* Pagination links at the foot of each page */
+.pagination-links a { border-radius: 6px; border-color: var(--sl-color-hairline-shade); box-shadow: none; }
+
+/* ----- Code ------------------------------------------------------------- */
+/* Geist Mono has no programming ligatures, but keep commands literal anyway */
 code,
 pre,
 .expressive-code {
   font-variant-ligatures: none;
 }
 
-/* Highlighted / numbered code lines (e.g. the SDK quickstart script): a faint
-   Ambient-orange tint with a solid orange number badge. Starlight's theme sets
-   neutral greys; this stylesheet isn't in a cascade layer, so it wins. */
 .expressive-code {
+  --ec-brdRad: 6px;
+  /* Highlighted / numbered code lines (e.g. the SDK quickstart script): a faint
+     orange tint with a solid orange number badge. */
   --ec-tm-markBg: rgba(255, 90, 20, 0.09);
   --ec-tm-markBrdCol: #ff5a14;
   --ec-tm-lineMarkerLabelCol: #ffffff;
@@ -65,10 +162,14 @@ pre,
 
 /* Frame screenshots so light ones don't blend into the page. */
 .sl-markdown-content img {
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 0.75rem;
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: 6px;
 }
 
 /* Mobile menu footer: the demo + agent-setup buttons and GitHub don't fit on
    one row at phone widths, so let them wrap instead of overflowing. */
 .mobile-preferences .social-icons { flex-wrap: wrap; row-gap: 0.75rem; }
+
+/* Header icons (GitHub, theme picker): neutral like the site nav, not accent */
+.header .social-icons a { color: var(--sl-color-gray-3); }
+.header .social-icons a:hover { color: var(--sl-color-white); }

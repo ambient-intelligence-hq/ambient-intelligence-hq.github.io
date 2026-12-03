@@ -5,10 +5,13 @@ open-source video engine for AI agents. *Any video in. Any outcome out.*
 
 Built with [Astro](https://astro.build). The landing page is an Astro page;
 **blog posts are Markdown** in a content collection, and the **developer docs
-are MDX** rendered by [Starlight](https://starlight.astro.build). Dark-first,
-Baseten-inspired: chunky grotesk display type, monospace UI labels, dotted-grid
-backgrounds, an electric-green accent, and a scroll-driven WebGL point cloud on
-the home page.
+are MDX** rendered by [Starlight](https://starlight.astro.build).
+
+Design: a near-black (or off-white) canvas inside a hairline-framed column with
+"+" marks where the lines cross, Geist for text, Geist Mono for small
+uppercase labels, and one orange accent used sparingly. The landing page is
+dark; the blog opens in light mode with a light/dark toggle the reader's
+browser remembers; the docs and the replay gallery follow the OS setting.
 
 ## Structure
 
@@ -17,13 +20,15 @@ site/
 ├── astro.config.mjs          # site URL + base path config
 ├── package.json
 ├── src/
-│   ├── layouts/Base.astro     # shared shell: <head>, nav, footer, point cloud
+│   ├── layouts/Site.astro     # shared shell: <head>, nav, footer, theme toggle
 │   ├── content.config.ts      # blog + docs collection schemas
 │   ├── content/blog/          # ← blog posts (.md / .mdx, or a folder with images)
 │   │   └── introducing-ambient.md
 │   ├── content/docs/docs/     # ← developer docs (Starlight), one .mdx per page
 │   ├── assets/docs/           # docs screenshots (optimized at build time)
-│   ├── styles/starlight.css   # Ambient brand theme for the docs
+│   ├── styles/starlight.css   # Ambient theme for the docs (dark + light)
+│   ├── styles/blog.css        # blog list, post header, prose
+│   ├── styles/report.css      # research-report layout (format: report posts)
 │   ├── lib/blog.ts            # post listing, reading time, date format
 │   ├── plugins/               # remark-reading-time
 │   └── pages/
@@ -31,10 +36,10 @@ site/
 │       ├── blog/index.astro   # post listing (generated from the collection)
 │       ├── blog/[...slug].astro   # renders each Markdown post
 │       └── rss.xml.js         # RSS feed
-└── public/assets/             # css, js (point cloud, interactions), images
-    ├── css/styles.css          # shared design system
-    ├── css/home.css            # landing-page-only styles
-    └── js/{pointcloud,main}.js
+└── public/assets/             # css, js, images, videos
+    ├── css/site.css            # design system: tokens (dark + light), frame, nav, footer
+    ├── css/landing.css         # landing-page-only styles
+    └── js/{site,landing,demo}.js  # shared interactions, demo sandbox, Calendly popup
 ```
 
 ## Develop
@@ -127,8 +132,11 @@ prev/next links are generated; there's nothing to maintain by hand.
 ## Editing pages
 
 - **Landing** — edit `src/pages/index.astro`.
-- **Nav / footer** — `src/layouts/Base.astro`.
-- **Design tokens** — CSS variables at the top of `public/assets/css/styles.css`.
+- **Nav / footer** — `src/layouts/Site.astro`.
+- **Design tokens** — CSS variables at the top of `public/assets/css/site.css`
+  (dark on `:root`, light on `:root[data-theme="light"]`). The docs mirror them
+  in `src/styles/starlight.css`, the replay app in `replay/src/globals.css`.
+- **Blog theme** — pages pass `theme="light" themeToggle` to `Site.astro`.
 
 ## Deploying to GitHub Pages
 
