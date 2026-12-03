@@ -3,8 +3,8 @@
    Near-black canvas, hairline grid frame with "+" marks at intersections,
    Geist display/body, Geist Mono for labels. One accent: Ambient orange,
    used sparingly (live dots, cursor, highlights).
-   Loaded by layouts/Site.astro. The blog still uses styles.css (Base.astro)
-   until it moves over.
+   Loaded by layouts/Site.astro (landing page + blog). The docs mirror these
+   tokens in src/styles/starlight.css; the replay app in replay/src/globals.css.
    ========================================================================== */
 
 /* ----- Tokens ----------------------------------------------------------- */

@@ -48,19 +48,21 @@ import { AGENT_SETUP_BUTTON, AGENT_SETUP_TITLE } from "../../data/agent-setup";
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.4rem 0.85rem;
+    height: 30px;
+    padding: 0 11px;
     border: 0;
-    border-radius: 999px;
-    background: var(--sl-color-accent);
-    color: var(--sl-color-black);
+    border-radius: 6px;
+    background: var(--amb-btn-bg);
+    color: var(--amb-btn-fg);
     font: inherit;
-    font-size: var(--sl-text-sm);
-    font-weight: 600;
+    font-size: 0.8rem;
+    font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
+    transition: background 0.15s;
   }
   .open:hover {
-    background: var(--sl-color-accent-high);
+    background: var(--amb-btn-bg-hover);
   }
   dialog {
     /* Starlight's reset zeroes margins; auto restores the native centering. */
@@ -69,7 +71,7 @@ import { AGENT_SETUP_BUTTON, AGENT_SETUP_TITLE } from "../../data/agent-setup";
     max-height: calc(100vh - 4rem);
     padding: 0;
     border: 1px solid var(--sl-color-gray-5);
-    border-radius: 1rem;
+    border-radius: 8px;
     background: var(--sl-color-bg);
     color: var(--sl-color-text);
     box-shadow: var(--sl-shadow-lg);
