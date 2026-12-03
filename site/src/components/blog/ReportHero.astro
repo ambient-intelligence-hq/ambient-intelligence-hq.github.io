@@ -10,7 +10,7 @@ const { instruction, duration, windows, segs, caption, modelName = "Tempora-1" }
 
 const W = 740, H = 236, L = 4, R = 736;
 const X = (t: number) => L + (t / duration) * (R - L);
-const color: Record<string, string> = { car: "#ff5a14", trackside: "#1a110d", graphic: "#b9876d" };
+const color: Record<string, string> = { car: "#ff5a14", trackside: "var(--c-contrast)", graphic: "#b9876d" };
 const placementName: Record<string, string> = { car: "on car", trackside: "trackside", graphic: "on-screen graphic" };
 
 const win = Array.from({ length: windows }, (_, i) => {
@@ -49,13 +49,13 @@ const used = [...new Set(segs.map((q) => q.placement).filter(Boolean))] as strin
     <div class="rh-body">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={caption}>
         <defs>
-          <pattern id="rh-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#c9ae9f" stroke-width="2" /></pattern>
+          <pattern id="rh-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" style="stroke: var(--c-hatch-2)" stroke-width="2" /></pattern>
         </defs>
         <text x={L} y="16" class="rh-name">Fixed windows</text>
         {win.map(({ a, b, n }) => (
           <g>
-            <rect x={X(a) + 1.5} y="28" width={X(b) - X(a) - 3} height="32" rx="6" fill="url(#rh-hatch)" stroke="#b29384" stroke-width="1.2" />
-            <rect x={(X(a) + X(b)) / 2 - 60} y="35" width="120" height="18" rx="9" fill="#f6ede6" />
+            <rect x={X(a) + 1.5} y="28" width={X(b) - X(a) - 3} height="32" rx="6" fill="url(#rh-hatch)" style="stroke: var(--c-ghost)" stroke-width="1.2" />
+            <rect x={(X(a) + X(b)) / 2 - 60} y="35" width="120" height="18" rx="9" style="fill: var(--panel-3)" />
             <text x={(X(a) + X(b)) / 2} y="48" text-anchor="middle" class="rh-win">{n} brands in one window</text>
           </g>
         ))}
@@ -65,10 +65,10 @@ const used = [...new Set(segs.map((q) => q.placement).filter(Boolean))] as strin
           return (
             <g>
               <rect x={X(q.s) + 1.2} y="116" width={Math.max(2, X(q.e) - X(q.s) - 2.4)} height="32" rx="5"
-                fill={q.placement ? color[q.placement] : "rgba(58,28,12,0.10)"}>
+                style={`fill: ${q.placement ? color[q.placement] : "var(--wash-2)"}`}>
                 <title>{q.brand ? `${q.brand}, ${placementName[q.placement!]}` : "No brand legible"}</title>
               </rect>
-              {q.brand && <line x1={cx} x2={cx} y1="152" y2={ly - 12} stroke="rgba(58,28,12,0.3)" stroke-width="1" />}
+              {q.brand && <line x1={cx} x2={cx} y1="152" y2={ly - 12} style="stroke: var(--line-strong)" stroke-width="1" />}
               {q.brand && <text x={cx} y={ly} text-anchor="middle" class="rh-brand">{q.brand}</text>}
             </g>
           );
@@ -89,7 +89,7 @@ const used = [...new Set(segs.map((q) => q.placement).filter(Boolean))] as strin
     </div>
     <ul class="rh-legend">
       {used.map((p) => <li><i style={`background:${color[p]}`}></i>{placementName[p]}</li>)}
-      <li><i style="background:rgba(58,28,12,0.10)"></i>no brand</li>
+      <li><i style="background:var(--wash-2)"></i>no brand</li>
     </ul>
   </div>
   <figcaption class="rh-caption">{caption}</figcaption>
@@ -99,28 +99,28 @@ const used = [...new Set(segs.map((q) => q.placement).filter(Boolean))] as strin
   .rh { display: grid; gap: 10px; margin-top: 0 !important; }
   .rh-panel {
     position: relative; border-radius: 10px; border: 1px solid var(--hairline); padding: 22px 26px 18px;
-    background: #f6ede6 radial-gradient(rgba(58, 28, 12, 0.14) 1.1px, transparent 1.2px) 2px 2px / 16px 16px;
+    background: var(--panel) radial-gradient(var(--wash-2) 1.1px, transparent 1.2px) 2px 2px / 16px 16px;
   }
-  .rh-eyebrow { display: block; font: 500 10.5px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: #9a877e; }
-  .rh-instr { background: #fff; border: 1px solid rgba(58, 28, 12, 0.16); border-radius: 8px; padding: 10px 16px 12px; }
-  .rh-instr p { margin: 4px 0 0 !important; font-size: 0.95rem !important; line-height: 1.45; color: #1a110d !important; }
+  .rh-eyebrow { display: block; font: 500 10.5px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); }
+  .rh-instr { background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 16px 12px; }
+  .rh-instr p { margin: 4px 0 0 !important; font-size: 0.95rem !important; line-height: 1.45; color: var(--text) !important; }
   .rh-body { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 26px; margin-top: 22px; align-items: start; }
   .rh-body svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .rh-name { font: 600 13px var(--font-body); fill: #3d302a; }
-  .rh-win { font: 11.5px var(--font-body); fill: #7a5a4c; }
-  .rh-brand { font: 11.5px var(--font-body); fill: #3d302a; }
-  .rh-tally { border-left: 1px solid rgba(58, 28, 12, 0.14); padding-left: 20px; }
+  .rh-name { font: 600 13px var(--font-body); fill: var(--text-2); }
+  .rh-win { font: 11.5px var(--font-body); fill: var(--text-muted); }
+  .rh-brand { font: 11.5px var(--font-body); fill: var(--text-2); }
+  .rh-tally { border-left: 1px solid var(--line); padding-left: 20px; }
   .rh-tally ol { list-style: none; margin: 10px 0 0 !important; padding: 0 !important; display: grid; gap: 8px; }
-  .rh .rh-tally li { padding: 0 !important; display: grid !important; grid-template-columns: 82px minmax(0, 1fr) 40px; align-items: center; column-gap: 8px; margin: 0 !important; font-size: 0.8rem; color: #3d302a; }
+  .rh .rh-tally li { padding: 0 !important; display: grid !important; grid-template-columns: 82px minmax(0, 1fr) 40px; align-items: center; column-gap: 8px; margin: 0 !important; font-size: 0.8rem; color: var(--text-2); }
   .rh-bar { height: 12px; border-radius: 3px; min-width: 4px; }
-  .rh-ts { font: 11px var(--font-mono); color: #7a5a4c; }
-  .rh .rh-legend { list-style: none; display: flex !important; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0 !important; padding: 0 !important; font-size: 0.78rem; color: #3d302a; }
+  .rh-ts { font: 11px var(--font-mono); color: var(--text-muted); }
+  .rh .rh-legend { list-style: none; display: flex !important; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0 !important; padding: 0 !important; font-size: 0.78rem; color: var(--text-2); }
   .rh .rh-legend li { margin: 0 !important; padding: 0 !important; display: flex !important; align-items: center; gap: 6px; }
   .rh .rh-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
   .rh-caption { margin: 2px 0 0 !important; font-size: 0.78rem !important; color: var(--text-muted) !important; text-align: center; }
   @media (max-width: 720px) {
     .rh-panel { padding: 16px; }
     .rh-body { grid-template-columns: 1fr; gap: 18px; }
-    .rh-tally { border-left: 0; padding-left: 0; border-top: 1px solid rgba(58, 28, 12, 0.14); padding-top: 14px; }
+    .rh-tally { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 14px; }
   }
 </style>

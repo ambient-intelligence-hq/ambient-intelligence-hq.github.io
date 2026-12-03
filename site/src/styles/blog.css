@@ -1,0 +1,108 @@
+/* Blog (v2): the post list, the post header, and prose. Builds on
+   public/assets/css/site.css (tokens, .band/.frame, .label, .cells).
+   report.css adds the research-report layout for `format: report` posts. */
+
+/* ==========================================================================
+   Page head (blog index + post header)
+   ========================================================================== */
+.blog-head .frame { padding-block: clamp(56px, 8vw, 96px) clamp(40px, 5vw, 56px); }
+.blog-head .label { display: block; margin-bottom: 18px; }
+.blog-head p { margin-top: 16px; color: var(--text-muted); max-width: 34rem; font-size: 1rem; }
+
+/* ==========================================================================
+   Post list
+   ========================================================================== */
+.posts .frame { padding: 0; }
+
+/* Newest post: cover beside the text */
+.post-feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); transition: background .2s; }
+.post-feature:hover { background: var(--bg-2); }
+.post-feature .cover { border-right: 1px solid var(--line); }
+.post-feature .body { padding: clamp(24px, 3.5vw, 44px); display: flex; flex-direction: column; gap: 14px; }
+.post-feature h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.post-feature p { color: var(--text-muted); font-size: 0.92rem; }
+.post-feature .tlink { margin-top: auto; padding-top: 10px; }
+
+.cover { position: relative; overflow: hidden; background: var(--panel); aspect-ratio: 16 / 9; }
+.cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease, opacity .3s; opacity: 0.92; }
+a:hover .cover img { transform: scale(1.015); opacity: 1; }
+
+.post-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+
+/* The rest: a grid of cells */
+.post-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.post-grid > a { display: flex; flex-direction: column; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s; }
+.post-grid > a:nth-child(2n) { border-right: 0; }
+.post-grid > a:hover { background: var(--bg-2); }
+.post-grid .cover { border-bottom: 1px solid var(--line); }
+.post-grid .body { padding: 22px var(--pad) 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.post-grid h3 { font-size: 1.15rem; }
+.post-grid p { color: var(--text-muted); font-size: 0.86rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.post-grid .tlink { margin-top: auto; padding-top: 6px; }
+
+/* ==========================================================================
+   Post header + body (default layout)
+   ========================================================================== */
+.back { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); transition: color .15s; }
+.back:hover { color: var(--text); }
+
+.post-head .frame { padding-block: clamp(40px, 6vw, 72px) clamp(32px, 4vw, 48px); }
+.post-head-inner { max-width: 760px; margin-inline: auto; }
+.post-head .post-meta { margin-top: 36px; }
+.post-head h1 { margin-top: 18px; font-size: clamp(2rem, 4.6vw, 3.2rem); letter-spacing: -0.04em; line-height: 1.08; }
+.post-head .dek { margin-top: 18px; color: var(--text-muted); font-size: 1.05rem; line-height: 1.55; }
+.post-head .byline { margin-top: 22px; }
+
+.post-body .frame { padding-block: clamp(32px, 4vw, 48px) clamp(72px, 9vw, 112px); }
+.article { max-width: 720px; margin-inline: auto; }
+.post-cover { margin: 0 0 40px; border: 1px solid var(--line); background: var(--panel); }
+.post-cover img, .post-cover video { width: 100%; height: auto; }
+.post-cover video { aspect-ratio: 16 / 9; }
+
+.post-foot .frame { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+/* ==========================================================================
+   Prose
+   ========================================================================== */
+.prose { color: var(--text-2); font-size: 1rem; line-height: 1.75; }
+.prose > * + * { margin-top: 1.15em; }
+.prose h2, .prose h3, .prose h4 { color: var(--text); scroll-margin-top: calc(var(--nav-h) + 24px); }
+.prose h2 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); margin-top: 2.2em; letter-spacing: -0.03em; }
+.prose h3 { font-size: 1.15rem; margin-top: 1.8em; }
+.prose h2 + *, .prose h3 + * { margin-top: 0.7em; }
+.prose p, .prose li { color: var(--text-2); }
+.prose strong { color: var(--text); font-weight: 600; }
+.prose a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(255, 122, 46, 0.6); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color .15s; }
+.prose a:hover { text-decoration-color: var(--accent-2); }
+.prose ul, .prose ol { padding-left: 1.2em; display: grid; gap: 0.5em; }
+.prose li::marker { color: var(--text-faint); }
+.prose :not(pre) > code { font-family: var(--font-mono); font-size: 0.84em; color: var(--text); background: var(--panel-3); border: 1px solid var(--line); border-radius: 4px; padding: 0.08em 0.36em; }
+.prose blockquote { margin-inline: 0; border-left: 2px solid var(--accent); padding-left: 18px; color: var(--text); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.6em 0; }
+.prose img, .prose video { max-width: 100%; height: auto; }
+.prose figure { margin-inline: 0; }
+.prose figcaption { margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.86rem; display: block; overflow-x: auto; }
+.prose th { font-family: var(--font-mono); font-weight: 400; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-strong); }
+.prose td { padding: 8px 10px; border-bottom: 1px solid var(--line); color: var(--text-2); vertical-align: top; }
+
+/* Expressive Code blocks: a plain dark panel. The site-wide .code class (on
+   every line) must not paint borders or panels onto these lines. */
+.prose .expressive-code { margin-block: 1.4em; }
+.prose .expressive-code .frame { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: none; overflow: hidden; max-width: none; padding: 0; }
+.prose .expressive-code .frame .header { display: none; }
+.prose .expressive-code pre { background: transparent !important; border: 0 !important; border-radius: 0 !important; margin: 0 !important; padding: 16px 18px !important; font-size: 0.8rem; line-height: 1.7; }
+.prose .expressive-code .code { position: static; border: 0; border-radius: 0; background: none; overflow: visible; }
+.prose .expressive-code pre[data-language="plaintext"] .ec-line .code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 860px) {
+  .post-feature { grid-template-columns: minmax(0, 1fr); }
+  .post-feature .cover { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .post-grid { grid-template-columns: minmax(0, 1fr); }
+  .post-grid > a { border-right: 0; }
+}

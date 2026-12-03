@@ -1,8 +1,9 @@
 ---
-import Base from "../../layouts/Base.astro";
+import Site from "../../layouts/Site.astro";
 import { Image, getImage } from "astro:assets";
 import { render } from "astro:content";
 import { getPosts, readingTime, formatDate, type Post } from "../../lib/blog";
+import "../../styles/blog.css";
 import "../../styles/report.css";
 
 export async function getStaticPaths() {
@@ -15,7 +16,6 @@ const { Content } = await render(post);
 const base = import.meta.env.BASE_URL;
 
 const minutes = await readingTime(post);
-const meta = [formatDate(post.data.date), minutes, post.data.tag].filter(Boolean).join(" · ");
 
 // Social preview: a 1200px JPEG of the cover, as an absolute URL.
 const ogImage = post.data.cover
@@ -26,50 +26,77 @@ const poster = post.data.cover && post.data.coverVideo
   : undefined;
 ---
 
-<Base title={`${post.data.title} — Ambient Blog`} description={post.data.description} active="blog" image={ogImage}>
+<Site title={`${post.data.title} — Ambient Blog`} description={post.data.description} active="blog" image={ogImage} theme="light" themeToggle>
   {post.data.format === "report" ? (
-  <div class="wrap">
-    <article class="report prose">
-      <header class="report-head">
-        <a class="report-back" href={`${base}blog/`}>‹ All posts</a>
-        <h1 class="report-title">{post.data.title}</h1>
-        <p class="report-chip">{formatDate(post.data.date)}<span>{post.data.tag}</span>{minutes && <span>{minutes}</span>}</p>
-      </header>
-      <Content />
-    </article>
-  </div>
-  ) : (
-  <div class="wrap">
-    <article class="article prose">
-      <div style="padding-top:56px">
-        <a class="back-link" href={`${base}blog/`}>‹ All posts</a>
-        <div class="meta">{meta}</div>
-        <h1 style="font-size:clamp(2.2rem,5vw,3.2rem);margin-bottom:8px">{post.data.title}</h1>
-        {post.data.author && <div class="meta" style="margin-top:4px">By {post.data.author}</div>}
+    <section class="band flush post-body">
+      <div class="frame">
+        <article class="report prose">
+          <header class="report-head">
+            <a class="back report-back" href={`${base}blog/`}>← All posts</a>
+            <div class="post-meta">
+              <span class="label live">{post.data.tag}</span>
+              <span class="label">{formatDate(post.data.date)}</span>
+              {minutes && <span class="label">{minutes}</span>}
+            </div>
+            <h1 class="report-title">{post.data.title}</h1>
+            {post.data.author && <span class="label">By {post.data.author}</span>}
+          </header>
+          <Content />
+        </article>
       </div>
-      {poster && (
-        <video
-          controls
-          playsinline
-          preload="metadata"
-          poster={poster}
-          src={`${base}${post.data.coverVideo}`}
-          aria-label={post.data.coverAlt ?? ""}
-          style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius);margin:24px 0 8px"
-        />
-      )}
-      {post.data.cover && !poster && (
-        <Image
-          src={post.data.cover}
-          alt={post.data.coverAlt ?? ""}
-          widths={[720, 1080, 1440]}
-          sizes="(max-width: 760px) 100vw, 720px"
-          loading="eager"
-          style="width:100%;height:auto;border-radius:var(--radius);margin:24px 0 8px"
-        />
-      )}
-      <Content />
-    </article>
-  </div>
+    </section>
+  ) : (
+    <>
+      <section class="band flush post-head">
+        <div class="frame">
+          <div class="post-head-inner">
+            <a class="back" href={`${base}blog/`}>← All posts</a>
+            <div class="post-meta">
+              <span class="label live">{post.data.tag}</span>
+              <span class="label">{formatDate(post.data.date)}</span>
+              {minutes && <span class="label">{minutes}</span>}
+            </div>
+            <h1>{post.data.title}</h1>
+            {post.data.author && <div class="byline label">By {post.data.author}</div>}
+          </div>
+        </div>
+      </section>
+      <section class="band post-body">
+        <div class="frame">
+          <article class="article prose">
+            {poster && (
+              <div class="post-cover">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster={poster}
+                  src={`${base}${post.data.coverVideo}`}
+                  aria-label={post.data.coverAlt ?? ""}
+                />
+              </div>
+            )}
+            {post.data.cover && !poster && (
+              <div class="post-cover">
+                <Image
+                  src={post.data.cover}
+                  alt={post.data.coverAlt ?? ""}
+                  widths={[720, 1080, 1440]}
+                  sizes="(max-width: 760px) 100vw, 720px"
+                  loading="eager"
+                />
+              </div>
+            )}
+            <Content />
+          </article>
+        </div>
+      </section>
+    </>
   )}
-</Base>
+  <section class="band post-foot">
+    <div class="frame">
+      <a class="back" href={`${base}blog/`}>← All posts</a>
+      <a class="tlink" href={`${base}rss.xml`}>RSS feed <span class="arr">→</span></a>
+    </div>
+  </section>
+</Site>

@@ -1,43 +1,82 @@
 ---
-import Base from "../../layouts/Base.astro";
+import Site from "../../layouts/Site.astro";
+import { Image } from "astro:assets";
 import { getPosts, readingTime, formatDate } from "../../lib/blog";
+import "../../styles/blog.css";
 
 const base = import.meta.env.BASE_URL;
 
 const posts = await Promise.all(
   (await getPosts()).map(async (post) => ({ post, minutes: await readingTime(post) })),
 );
+const [first, ...rest] = posts;
+const href = (id: string) => `${base}blog/${id}/`;
 ---
 
-<Base
+<Site
   title="Ambient Blog"
   description="Notes from the team building Ambient, the open-source video engine for AI agents."
   active="blog"
+  theme="light"
+  themeToggle
 >
-  <section class="page-head dotgrid hair-bottom">
-    <div class="wrap">
-      <span class="eyebrow mono">Blog</span>
-      <h1>Blog</h1>
-      <p>Engineering notes from the team building Ambient.</p>
+  <section class="band flush blog-head">
+    <div class="frame">
+      <span class="label">Blog</span>
+      <h1>Research and releases</h1>
+      <p>Models, benchmarks, and engineering notes from the team building Ambient.</p>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="post-list">
-      {posts.map(({ post, minutes }) => (
-        <a class="post-card reveal" href={`${base}blog/${post.id}/`}>
-          <div class="meta">{formatDate(post.data.date)}{minutes ? <><br />{minutes}</> : null}</div>
-          <div>
-            <h3>{post.data.title}</h3>
-            <p>{post.data.description}</p>
-            <span class="tag">{post.data.tag}</span>
+  <section class="band posts" aria-label="Posts">
+    <div class="frame">
+      {first && (
+        <a class="post-feature" href={href(first.post.id)}>
+          <div class="cover">
+            {first.post.data.cover && (
+              <Image src={first.post.data.cover} alt={first.post.data.coverAlt ?? ""} widths={[640, 960, 1280]} sizes="(max-width: 860px) 100vw, 660px" loading="eager" />
+            )}
+          </div>
+          <div class="body">
+            <div class="post-meta">
+              <span class="label live">{first.post.data.tag}</span>
+              <span class="label">{formatDate(first.post.data.date)}</span>
+              {first.minutes && <span class="label">{first.minutes}</span>}
+            </div>
+            <h2>{first.post.data.title}</h2>
+            <p>{first.post.data.description}</p>
+            <span class="tlink">Read the post <span class="arr">→</span></span>
           </div>
         </a>
-      ))}
+      )}
+
+      {rest.length > 0 && (
+        <div class="post-grid">
+          {rest.map(({ post, minutes }) => (
+            <a href={href(post.id)}>
+              <div class="cover">
+                {post.data.cover && (
+                  <Image src={post.data.cover} alt={post.data.coverAlt ?? ""} widths={[480, 720, 960]} sizes="(max-width: 640px) 100vw, 600px" />
+                )}
+              </div>
+              <div class="body">
+                <div class="post-meta">
+                  <span class="label">{post.data.tag}</span>
+                  <span class="label">{formatDate(post.data.date)}</span>
+                  {minutes && <span class="label">{minutes}</span>}
+                </div>
+                <h3>{post.data.title}</h3>
+                <p>{post.data.description}</p>
+                <span class="tlink">Read the post <span class="arr">→</span></span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
 
       {posts.length === 0 && (
-        <p style="color:var(--text-muted)">No posts yet. Add a Markdown or MDX file under <code>src/content/blog/</code>.</p>
+        <p class="muted" style="padding:40px var(--pad)">No posts yet. Add a Markdown or MDX file under <code>src/content/blog/</code>.</p>
       )}
     </div>
-  </div>
-</Base>
+  </section>
+</Site>

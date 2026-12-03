@@ -78,10 +78,10 @@ const fmt = (t: number) => t.toFixed(1).padStart(4, "0");
   .pc-row { display: grid; grid-template-columns: 86px 1fr; gap: 10px; align-items: center; }
   .pc-tag { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
   .pc-tag small { display: block; font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: 0.68rem; color: var(--text-faint); }
-  .pc-bad { color: #b4321a; } .pc-good { color: #2f6b45; }
+  .pc-bad { color: var(--c-bad); } .pc-good { color: var(--c-good); }
   .pc-bar { position: relative; height: 34px; background: var(--panel); border-radius: 6px; overflow: hidden; }
-  .pc-seg { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: #dfe9e2; box-shadow: inset -2px 0 0 var(--panel); display: flex; align-items: center; padding: 0 6px; overflow: hidden; }
-  .pc-seg-bad { background: #f6dcd3; }
+  .pc-seg { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: rgba(111, 207, 151, 0.22); box-shadow: inset -2px 0 0 var(--panel); display: flex; align-items: center; padding: 0 6px; overflow: hidden; }
+  .pc-seg-bad { background: rgba(240, 120, 95, 0.24); }
   .pc-seg em { font-style: normal; font-size: 0.68rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pc-now { position: absolute; top: 24px; bottom: 6px; width: 2px; background: var(--text); }
   .pc-now b { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font: 500 0.62rem/1 var(--font-mono); background: var(--text); color: var(--panel); padding: 3px 5px; border-radius: 3px; white-space: nowrap; }
@@ -89,7 +89,7 @@ const fmt = (t: number) => t.toFixed(1).padStart(4, "0");
   .pc-nav { display: flex; justify-content: space-between; align-items: center; padding: 0 22px 16px; margin-left: 47.6%; }
   .pc-dots { display: flex; gap: 6px; }
   .pc-dots span { width: 28px; height: 5px; border-radius: 3px; background: var(--hairline); }
-  .pc-dots span.on { background: #4a7a6f; }
+  .pc-dots span.on { background: var(--c-good); }
   .pc-btns { display: flex; gap: 8px; }
   .pc-btn { width: 40px; height: 40px; border: 1px solid var(--hairline); background: var(--panel); border-radius: 6px; font-size: 1.2rem; cursor: pointer; color: var(--text); }
   .pc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

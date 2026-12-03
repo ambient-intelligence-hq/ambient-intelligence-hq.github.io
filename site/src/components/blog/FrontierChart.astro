@@ -29,7 +29,7 @@ const payload = JSON.stringify(p);
 
 <script>
   const NS = "http://www.w3.org/2000/svg";
-  const COL: Record<string, string> = { ours: "#ff5a14", gemini: "#3f5f86", other: "#b9a397" };
+  const COL: Record<string, string> = { ours: "#ff5a14", gemini: "#3f5f86", other: "#8f8f8f" };
   function el(t: string, a: Record<string, string | number>, p?: Element) {
     const e = document.createElementNS(NS, t);
     for (const k in a) e.setAttribute(k, String(a[k]));
@@ -68,7 +68,7 @@ const payload = JSON.stringify(p);
             el("path", { d: `${dL} L${X(20)},${Y(fr[fr.length - 1].y)}`, class: "fr-line" }, svg);
             vis.forEach((d: any) => {
         const g = el("g", {}, svg), r = d.group === "ours" ? 7 : 5;
-        el("circle", { cx: X(d.cost), cy: Y(d.y), r: r + 2, fill: "#ffffff" }, g);
+        el("circle", { cx: X(d.cost), cy: Y(d.y), r: r + 2, style: "fill: var(--panel)" }, g);
         el("circle", { cx: X(d.cost), cy: Y(d.y), r, fill: COL[d.group] }, g);
         const L = d.label ?? [8, 4, "start"];
         el("text", { x: X(d.cost) + L[0], y: Y(d.y) + L[1], "text-anchor": L[2], class: d.group === "ours" ? "fr-plab fr-ours" : "fr-plab" }, g).textContent = d.short ?? d.name;
@@ -106,8 +106,8 @@ const payload = JSON.stringify(p);
   .fr-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--text-muted); }
   .fr-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .fr-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .fr-ours { background: #ff5a14; } .fr-gemini { background: #3f5f86; } .fr-other { background: #b9a397; }
-  .fr-ghostdot { border: 1.5px solid #d9c8bd; }
+  .fr-ours { background: #ff5a14; } .fr-gemini { background: #3f5f86; } .fr-other { background: #8f8f8f; }
+  .fr-ghostdot { border: 1.5px solid var(--c-ghost); }
   .fr-body { position: relative; overflow-x: auto; }
   .fr-body svg { display: block; width: 100%; min-width: 560px; height: auto; }
   .fr-body :global(.fr-grid) { stroke: var(--hairline); stroke-dasharray: 2 4; }
@@ -118,7 +118,7 @@ const payload = JSON.stringify(p);
   .fr-body :global(text.fr-ours) { fill: var(--text); font-weight: 600; }
   .fr-body :global(.fr-area) { fill: rgba(255, 90, 20, 0.07); }
   .fr-body :global(.fr-line) { fill: none; stroke: #ff5a14; stroke-width: 1.25; stroke-opacity: 0.5; stroke-dasharray: 4 3; }
-  .fr-body :global(.fr-ghost) { fill: #ffffff; stroke: #d9c8bd; stroke-width: 1.5; }
+  .fr-body :global(.fr-ghost) { fill: var(--panel); stroke: var(--c-ghost); stroke-width: 1.5; }
   .fr-tip { position: absolute; pointer-events: none; background: var(--ink-panel); color: var(--on-ink); font-size: 0.78rem; line-height: 1.45; border-radius: var(--radius-sm); padding: 8px 10px; max-width: 260px; opacity: 0; transition: opacity 0.12s; z-index: 2; }
   .fr-caption { margin: 0 !important; font-size: 0.78rem !important; line-height: 1.5; color: var(--text-muted) !important; }
 </style>
