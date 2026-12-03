@@ -92,7 +92,7 @@ a:hover .cover img { transform: scale(1.015); opacity: 1; }
 .prose .expressive-code .frame { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: none; overflow: hidden; max-width: none; padding: 0; }
 .prose .expressive-code .frame .header { display: none; }
 .prose .expressive-code pre { background: transparent !important; border: 0 !important; border-radius: 0 !important; margin: 0 !important; padding: 16px 18px !important; font-size: 0.8rem; line-height: 1.7; }
-.prose .expressive-code .code { position: static; border: 0; border-radius: 0; background: none; overflow: visible; }
+.prose .expressive-code .code { position: static; border: 0; border-radius: 0; background: none; overflow: visible; box-shadow: none; }
 .prose .expressive-code pre[data-language="plaintext"] .ec-line .code { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* ==========================================================================

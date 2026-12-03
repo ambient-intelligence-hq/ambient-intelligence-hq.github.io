@@ -287,15 +287,31 @@ a.cell:hover, .cell.hover:hover { background: var(--bg-2); }
 .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--panel); white-space: nowrap; }
 
 /* ----- Code block ------------------------------------------------------- */
-.code { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.code-head { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+/* A raised panel: lighter than the page, a visible border and a tinted header,
+   so commands read as the thing to copy. */
+.code {
+  position: relative; overflow: hidden;
+  background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.code-head { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--line-strong); background: var(--panel-3); }
 .code-head .dots { display: none; }
-.code-head .file { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); }
-.code pre { margin: 0; padding: 18px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.75; color: var(--text-2); white-space: pre-wrap; word-break: break-word; }
+.code-head .file { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.code-head .file::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--text-faint); vertical-align: 1px; }
+.code pre { margin: 0; padding: 18px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.75; color: var(--text); white-space: pre-wrap; word-break: break-word; }
 .code .cp { color: var(--accent-2); }
-.code .cc { color: var(--text-faint); }
+.code .cc { color: var(--text-muted); }
+/* A shell command: "$ " is drawn by CSS so Copy (innerText) leaves it out */
+.code .cmd { color: var(--text); font-weight: 500; white-space: pre; }
+.code .cmd::before { content: "$ "; color: var(--accent-2); }
+
+/* The main block on a section: orange edge and a soft glow */
+.code.primary { border-color: rgba(255, 90, 20, 0.5); box-shadow: 0 0 0 4px rgba(255, 90, 20, 0.07), var(--shadow); }
+.code.primary .code-head { background: linear-gradient(90deg, rgba(255, 90, 20, 0.12), transparent 70%), var(--panel-3); }
+.code.primary .code-head .file { color: var(--text); }
+.code.primary .code-head .file::before { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
 .copy-btn {
-  position: absolute; top: 6px; right: 8px; height: 24px; padding: 0 9px;
+  position: absolute; top: 7px; right: 8px; height: 24px; padding: 0 9px;
   font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em;
   color: var(--text-muted); background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
   cursor: pointer; transition: color .15s, border-color .15s;
