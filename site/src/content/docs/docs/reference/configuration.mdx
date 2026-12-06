@@ -121,7 +121,7 @@ AWS_SECRET_ACCESS_KEY=...
 
 ## LLM provider and models
 
-Ambient talks to any OpenAI-compatible `/chat/completions` endpoint. There are two roles:
+Ambient talks to any OpenAI-compatible `/chat/completions` endpoint, and to the Claude API natively: set `LLM_BASE_URL=https://api.anthropic.com` and a Claude model such as `claude-sonnet-5-5`. There are two roles:
 
 - The **agent model** (`AGENT_MODEL`) runs the tool loop in Agent mode, plans, and writes the answer.
 - The **vision model** (`LLM_MODEL`) runs the vision sub-calls inside tools (`focus_clip`, `search_clip`, `annotate_frames`), Fast mode, and video descriptions.
@@ -134,6 +134,7 @@ Ambient talks to any OpenAI-compatible `/chat/completions` endpoint. There are t
 | `AGENT_BASE_URL` | none (falls back to `LLM_BASE_URL`) | No | A separate endpoint for the agent loop only. |
 | `AGENT_API_KEY` | none (falls back to `LLM_API_KEY`) | No | Key for `AGENT_BASE_URL`. |
 | `AGENT_MODEL` | `google/gemini-3.1-pro-preview` | No | The agent model. Also the model of the built-in agent `ambient_v1`, and the model whose input modalities decide which tools the agent gets. |
+| `ANTHROPIC_EFFORT` | `high` | No | Claude API only: how hard the model thinks (`low`, `medium`, `high`, `max`). |
 | `OPENROUTER_API_KEY` | none | **CLI only** | Convenience key for the CLI: it fills in `LLM_API_KEY`, `AGENT_API_KEY` and the OpenRouter base URL. The server **doesn't** read it. |
 | `MODEL_DEFINITIONS_FILE` | `ambient/artifacts/models.json` (inside the package) | No | Model catalog in OpenRouter format. It supplies each model's input modalities (used for tool selection and for turning on self-video-analysis) and per-token prices (used for cost estimates). Models missing from it are looked up in the live OpenRouter catalog. An unreadable file raises `Error loading model definitions file`. |
 | `OPENROUTER_PROVIDERS_FILE` | `ambient/artifacts/openrouter_providers.json` | No | Per-model preferred OpenRouter upstream (`provider`), `image_cap` and `video` flag. Used only when the base URL contains `openrouter`. A missing or broken file means auto-routing everywhere. |
@@ -157,6 +158,8 @@ An agent record created through the API can carry its own `base_url` and `api_ke
 | `FIRST_TURN_WAIT_FOR_DESCRIPTION` | `true` | No | Make the first run wait (up to a time limit) for the video description, so the first answer can use it. |
 | `FIRST_TURN_DESCRIPTION_TIMEOUT_SECONDS` | `300` | No | How long that first-run wait lasts. On timeout, the run starts with the video metadata and the description is added when it arrives. |
 | `MAX_TURNS_PER_RUN` | `5` | No | Defined but not used by server sessions. Sessions default to **20** turns per run, which you can change per session with `metadata={"max_turns_per_run": N}`. The CLI uses `--max-turns` (default 20). |
+| `MAX_COST_USD_PER_RUN` | `0` (off) | No | Stop a run's tool use and force its final answer once it has spent this much on LLM calls. Checked between turns. |
+| `VERIFY_FINAL_ANSWERS` | `off` | No | Ask the agent to check its answer once before it is accepted: `hedged` only when the answer admits doubt, `always` for every answer. |
 | `AMBIENT_TRAJECTORY_DIR` | `ambient/trajectories/` if writable, else `~/.local/share/ambient/trajectories` | No | Where the standalone harness `ambient/agent.py` writes run trajectories. The server doesn't use it. |
 
 ## Bash tool and exported files
@@ -166,7 +169,7 @@ An agent record created through the API can carry its own `base_url` and `api_ke
 | `ENABLE_BASH_TOOL` | `true` | No | Register the `bash` tool. It runs in the session's E2B sandbox when one is active. Otherwise it runs **on the host with the server's privileges and no OS isolation**. Set it to `false` on shared `inprocess` installs. |
 | `BASH_TIMEOUT_SECONDS` | `120` | No | Wall-clock limit per command before it's killed. |
 | `BASH_MAX_OUTPUT_BYTES` | `20000` | No | stdout and stderr are each cut to this many bytes. |
-| `BASH_CWD` | none (uses `VIDEO_FOLDER`) | No | Working directory for host commands. |
+| `BASH_CWD` | none (uses `VIDEO_FOLDER`) | No | Base folder for host commands. Each session runs in its own `sessions/<session_id>/` subfolder, with its own `TMPDIR` and the session's video as `./video.mp4`. |
 | `EXTERNAL_VIDEO_ALLOWED_ROOTS` | empty | No | Comma-separated extra host directories that video tools may read through an absolute `video_path`, for example a file the agent downloaded. These roots are always allowed: `VIDEO_FOLDER`, `BASH_CWD` and the system temp directory. |
 | `ARTIFACT_URL_TTL_SECONDS` | `604800` (7 days, the SigV4 maximum) | No | How long the presigned download URLs from `upload_artifact` stay valid. |
 | `ARTIFACT_MAX_SIZE_MB` | `1024` | No | `upload_artifact` rejects files larger than this. The tool is registered only when `S3_BUCKET` is set. |
@@ -284,7 +287,8 @@ With `e2b`, imports run in an ingest sandbox. Otherwise the host runs `yt-dlp`, 
 | Variable | Default | Required | Description |
 |---|---|---|---|
 | `ANALYSIS_FPS` | `2` | No | Clip fps for non-Gemini vision models. Lower is faster on a self-hosted vLLM, with less temporal detail. |
-| `ANALYSIS_MAX_DIM` | `768` | No | Longest edge in pixels for non-Gemini clips. Also the default frame size for the host range proxy and `read_image`. |
+| `ANALYSIS_MAX_DIM` | `768` | No | Longest edge in pixels for non-Gemini clips. Also the default frame size for the host range proxy. |
+| `READ_IMAGE_MAX_DIM` | `1536` | No | Longest edge for images the agent opens with `read_image`, usually crops it made. `0` uses `ANALYSIS_MAX_DIM`. |
 | `ANALYSIS_MAX_SIZE_MB` | `8` | No | Clip size cap for non-Gemini models. |
 
 Gemini models ignore the `ANALYSIS_*` variables. If you change `ANALYSIS_FPS` or `ANALYSIS_MAX_DIM`, set `TILE_FPS` and `TILE_MAX_DIM` to match, or tiles won't be used.
@@ -299,9 +303,20 @@ Gemini models ignore the `ANALYSIS_*` variables. If you change `ANALYSIS_FPS` or
 | `vercel` | vercel | No | 200 |
 | `modal` | modal | Yes | 100 |
 | `jarvislabs` | jarvislabs | Yes | 100 |
+| `api.anthropic.com` | anthropic | No (frames are used) | 600 |
 | anything else | self_hosted (vLLM) | Yes | 1000 |
 
-Default sampling budgets per step are `context` 500 frames at 1 fps, `focus_clip` and `search_clip` 300 frames at 2 fps, and `grab_frames` 30 frames at 1 fps.
+Default sampling budgets per step are `context` 500 frames at 1 fps, `focus_clip` and `search_clip` 300 frames at 2 fps, and `grab_frames` up to 24 frames, as dense as the window allows up to the source's frame rate.
+
+## Speech-to-text
+
+Clips and frames carry no sound. The Docker image includes the `asr` extra; from source, install it (`uv sync --extra asr`). It gives the agent a `transcribe` tool: Whisper runs on the engine's CPU and returns a window's speech as timed lines. The model downloads on first use.
+
+| Variable | Default | Required | Description |
+|---|---|---|---|
+| `ENABLE_TRANSCRIBE_TOOL` | `true` | No | Register `transcribe` when the `asr` extra is installed. |
+| `ASR_MODEL` | `small` | No | Whisper model. `large-v3` is more accurate and several times slower. |
+| `ASR_MODEL_DIR` | none (Hugging Face cache; image: `/data/models`) | No | Where the model is stored. The image keeps it on the `/data` volume so it downloads only once. |
 
 ## Fast mode
 
