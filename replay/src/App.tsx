@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Gallery } from "./components/Gallery";
 import { ReplayView } from "./components/ReplayView";
 import { gallery, loadFixture } from "./replay/fixtures";
+import { track } from "./analytics";
 import type { Fixture } from "./replay/types";
 
 // Query-param routing (`?demo=<slug>`) so the whole app is one static
@@ -31,7 +32,9 @@ export function App() {
     }
     setFixture("loading");
     loadFixture(slug).then((f) => {
-      if (alive) setFixture(f);
+      if (!alive) return;
+      setFixture(f);
+      if (f) track("replay_view", { demo_id: slug });
     });
     return () => {
       alive = false;

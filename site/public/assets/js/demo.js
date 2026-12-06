@@ -32,7 +32,7 @@
     a.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let "open in new tab" work
       e.preventDefault();
-      if (window.gtag) window.gtag("event", "request_demo_click");
+      // The request_demo_click event is sent by analytics.js.
       // Calendly's default blue on purpose: tinted in the site's orange, open
       // days and time slots read as red, i.e. unavailable.
       var url = a.href;
